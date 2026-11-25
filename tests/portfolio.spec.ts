@@ -13,7 +13,7 @@ test.describe('Interactive Dark Portfolio', () => {
 
     // Navbar should render all section-matched links
     await expect(page.locator('header')).toBeVisible();
-    for (const label of ['Home', 'Philosophy', 'Capabilities', 'Experience', 'Field Notes', 'Sketchbook', 'Contact']) {
+    for (const label of ['Work', 'About', 'Experience', 'Sketchbook', 'Contact']) {
       await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
     }
   });
@@ -37,9 +37,9 @@ test.describe('Interactive Dark Portfolio', () => {
     await expect(expBtn).toBeVisible();
     await expBtn.click();
 
-    const philosophyBtn = page.getByRole('button', { name: 'Philosophy', exact: true });
-    await expect(philosophyBtn).toBeVisible();
-    await philosophyBtn.click();
+    const aboutBtn = page.getByRole('button', { name: 'About', exact: true });
+    await expect(aboutBtn).toBeVisible();
+    await aboutBtn.click();
 
     // Verify visible contact email and copy button
     await expect(page.getByText('nikhilarjun.design@gmail.com')).toBeVisible();
@@ -67,5 +67,130 @@ test.describe('Interactive Dark Portfolio', () => {
     // Click to mute sound again
     await soundToggle.click();
     await expect(soundToggle).toHaveAttribute('aria-label', 'Enable sound');
+  });
+
+  test('renders Off the clock sketchbook pinboard with lightbox navigation and zero horizontal overflow', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.addInitScript(() => {
+      sessionStorage.setItem('na:preloader-seen', '1');
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await expect(page.locator('main')).toBeVisible({ timeout: 10000 });
+
+    const gallerySection = page.locator('section#gallery');
+    await expect(gallerySection).toBeVisible();
+    await gallerySection.scrollIntoViewIfNeeded();
+
+    await expect(gallerySection.getByText('~/SKETCHBOOK')).toBeVisible();
+    await expect(gallerySection.getByRole('heading', { name: 'Off the clock' })).toBeVisible();
+
+    const sketchTitles = [
+      'Captain at the Helm',
+      'Blue Flame',
+      'Studies in Contrast',
+      'Portrait Construction',
+      'Watercolour Splash',
+      'Beckham / Mark III',
+      'Rally — Nadal Mid-Roar',
+    ];
+    for (const title of sketchTitles) {
+      await expect(gallerySection.getByRole('button', { name: new RegExp(title, 'i') })).toBeVisible();
+    }
+
+    // Desktop horizontal overflow check
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(desktopOverflow).toBe(false);
+
+    // Open Lightbox, advance with ArrowRight, and close with Escape
+    await gallerySection.getByRole('button', { name: /Captain at the Helm/i }).click();
+    const dialog = gallerySection.locator('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: 'Captain at the Helm' })).toBeVisible();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByRole('heading', { name: 'Blue Flame' })).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+
+    // Mobile horizontal overflow check (360px)
+    await page.setViewportSize({ width: 360, height: 800 });
+    await gallerySection.scrollIntoViewIfNeeded();
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(mobileOverflow).toBe(false);
+
+    expect(errors).toEqual([]);
+  });
+
+  test('renders all 5 live Vercel projects in Field Notes with inspect and launch links', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.addInitScript(() => {
+      sessionStorage.setItem('na:preloader-seen', '1');
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await expect(page.locator('main')).toBeVisible({ timeout: 10000 });
+
+    const fieldNotes = page.locator('section#field-notes');
+    await expect(fieldNotes).toBeVisible();
+    await fieldNotes.scrollIntoViewIfNeeded();
+
+    const liveUrls = [
+      'https://inv-pro-sable.vercel.app/',
+      'https://ui-checklist-woad.vercel.app/',
+      'https://oli-coffee.vercel.app/',
+      'https://solara-fields.vercel.app/',
+      'https://arbor-mu-six.vercel.app/',
+    ];
+
+    for (const url of liveUrls) {
+      await expect(fieldNotes.locator(`a[href="${url}"]`).first()).toBeVisible();
+    }
+
+    // Select Solara Fields via its Inspect Spec button and verify native Case Study Sheet opens
+    await fieldNotes.getByRole('button', { name: /Inspect spec for Solara Fields/i }).click();
+    const dialog = fieldNotes.locator('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole('heading', {
+        name: /Solara Fields: Agrivoltaic Scenario Modeler/i,
+      })
+    ).toBeVisible();
+    const launchLink = dialog.getByRole('link', { name: 'Launch Live Project' });
+    await expect(launchLink).toHaveAttribute('href', 'https://solara-fields.vercel.app/');
+
+    // ArrowRight advances to Arbor CRM and Escape closes
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByRole('heading', { name: /Arbor CRM/i })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+
+    // Desktop & Mobile overflow check
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(desktopOverflow).toBe(false);
+
+    await page.setViewportSize({ width: 360, height: 800 });
+    await fieldNotes.scrollIntoViewIfNeeded();
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(mobileOverflow).toBe(false);
+
+    expect(errors).toEqual([]);
   });
 });

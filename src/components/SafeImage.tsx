@@ -10,7 +10,7 @@ type SafeImageProps = ImgHTMLAttributes<HTMLImageElement> & {
  * responsive sizes hint, async decoding, and fallback panel to prevent CLS.
  */
 export default function SafeImage({
-  accent = '#00F0FF',
+  accent = '#d9a441',
   className = '',
   alt = '',
   width = 1200,
@@ -29,7 +29,7 @@ export default function SafeImage({
         aria-hidden={alt ? undefined : true}
         className={`w-full ${className} bg-noise`}
         style={{
-          backgroundColor: '#0e0e11',
+          backgroundColor: '#131316',
           backgroundImage: `radial-gradient(120% 90% at 20% 0%, ${accent}33 0%, transparent 60%), radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0)`,
           backgroundSize: 'auto, 24px 24px',
         }}

@@ -44,7 +44,8 @@ export default function CustomCursor() {
       document.body.classList.remove('custom-cursor-active');
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
       setIsVisible(true);
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -85,23 +86,27 @@ export default function CustomCursor() {
 
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleHide = () => {
+      setIsVisible(false);
+      setHoverState((prev) => (prev.isHovered ? { ...prev, isHovered: false } : prev));
+    };
 
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('scroll', handleHide, { passive: true });
+    window.addEventListener('blur', handleHide);
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
+    document.addEventListener('mouseleave', handleHide);
 
     return () => {
       window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('scroll', handleHide);
+      window.removeEventListener('blur', handleHide);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
+      document.removeEventListener('mouseleave', handleHide);
       document.body.classList.remove('custom-cursor-active');
     };
   }, [mouseX, mouseY, ringX, ringY]);

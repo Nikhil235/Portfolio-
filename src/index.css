@@ -1,27 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&family=Sacramento&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
 @import 'tailwindcss';
 
 @layer base {
   :root {
-    --bg-primary: #080808;
-    --bg-elevated: #0e0e11;
-    --border-zinc: #27272a;
-    --accent-cyan: #00f0ff;
-    --accent-blue: #00b8ff;
-    --accent-amber: #fbbf24;
-    --accent-coral: #f87171;
-    --accent-emerald: #10b981;
+    color-scheme: dark;
+    --bg-primary: #0b0b0c;
+    --bg-elevated: #131316;
+    --bg-tertiary: #19191e;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --ink-primary: #f2efe9;
+    --accent-ochre: #d9a441;
+    --scrollbar-thumb: #52525b;
+    --scrollbar-track: #0b0b0c;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
   }
 
   html,
   body {
-    background-color: #080808;
-    color: #ffffff;
+    background-color: #0b0b0c;
+    color: #f2efe9;
     font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: auto;
     overflow-x: clip;
     max-width: 100vw;
     -webkit-text-size-adjust: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d9a441;
+    outline-offset: 3px;
   }
 
   html.lenis,
@@ -43,17 +50,13 @@
 }
 
 .font-display {
-  font-family: 'Archivo Black', 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   letter-spacing: -0.035em;
-}
-
-.font-syne {
-  font-family: 'Syne', sans-serif;
 }
 
 .font-sans-tight {
   font-family: 'Space Grotesk', sans-serif;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 .font-serif-editorial {
@@ -68,52 +71,106 @@
   font-family: 'Sacramento', cursive;
 }
 
-/* Subtle Volumetric Spotlights for Hero (Reference Image 2) */
-.hero-spotlight-left {
-  background: radial-gradient(
-    ellipse 55% 85% at 15% 0%,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 45%,
-    transparent 80%
+/* Functional Layer: Modals & Top-Layer Sheets */
+.liquid-glass {
+  background: rgba(19, 19, 22, 0.92);
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px -12px rgba(0, 0, 0, 0.82);
+}
+
+.scroll-edge-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 11, 12, 0.9) 0%,
+    rgba(11, 11, 12, 0.55) 60%,
+    rgba(11, 11, 12, 0) 100%
   );
 }
 
-.hero-spotlight-right {
-  background: radial-gradient(
-    ellipse 55% 85% at 85% 0%,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 45%,
-    transparent 80%
-  );
-}
-
-/* Glassmorphism & Glowing Border Utilities */
+/* Content Layer: Archival Elevated Surfaces */
 .glass-pill {
-  background: rgba(20, 20, 23, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(63, 63, 70, 0.45);
+  background-color: #131316;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-card {
+  background: #131316;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Sketchbook Polaroid Pinboard Surfaces */
+.polaroid-paper {
+  background-color: #f4f2ec;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.85),
+    0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.polaroid-tape {
   background: linear-gradient(
-    165deg,
-    rgba(22, 22, 26, 0.85) 0%,
-    rgba(11, 11, 13, 0.95) 100%
+    90deg,
+    rgba(235, 231, 218, 0.72),
+    rgba(244, 241, 232, 0.86),
+    rgba(231, 227, 212, 0.72)
   );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(39, 39, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-.glow-cyan {
-  box-shadow: 0 0 28px -4px rgba(0, 240, 255, 0.35),
-    inset 0 0 12px rgba(0, 240, 255, 0.15);
+/* Accessibility fallbacks for Reduce Transparency & Increase Contrast */
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: #131316;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .scroll-edge-top {
+    background: #0b0b0c;
+  }
+
+  .polaroid-tape {
+    background: #dcd8ca;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.88);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
-.glow-amber {
-  box-shadow: 0 0 28px -4px rgba(251, 191, 36, 0.35),
-    inset 0 0 12px rgba(251, 191, 36, 0.15);
+/* Native modal dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (prefers-contrast: more) {
+  .liquid-glass {
+    background: #0b0b0c;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-pill {
+    background-color: #131316;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .glass-card {
+    background: #131316;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
 }
 
 /* Subtle Noise Texture */
@@ -125,36 +182,33 @@
   background-size: 24px 24px;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+/* Legacy scrollbar fallback for browsers without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  :root {
+    scrollbar-width: auto;
+  }
 
-::-webkit-scrollbar-track {
-  background: #080808;
-}
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 9999px;
-}
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #00f0ff;
-}
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
 
-@media (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active [role='button'] {
-    cursor: none !important;
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d9a441;
   }
 }
 
-/* Emil Kowalski tactile active physics */
-button:active:not(:disabled),
+/* Tactile active physics */
+button:active:not(:disabled):not(.polaroid-trigger),
 a[role="button"]:active:not(:disabled) {
   transform: scale(0.96);
   transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);

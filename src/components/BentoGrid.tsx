@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Bot, Terminal, Sliders, Layers, ArrowUpRight, Play, CheckCircle2 } from 'lucide-react';
 import { useTilt3D } from '../hooks/useTilt3D';
 import { TECH_ARSENAL } from '../data/portfolioData';
@@ -18,15 +18,17 @@ function TiltCard({
   accent?: string;
 }) {
   const { tilt, handleMouseMove, handleMouseLeave } = useTilt3D(6);
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       data-cursor="hover"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 40 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10%' }}
-      animate={{ rotateX: tilt.rotateX, rotateY: tilt.rotateY }}
+      animate={reduceMotion ? undefined : { rotateX: tilt.rotateX, rotateY: tilt.rotateY }}
       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
       style={{ transformPerspective: 1000 }}
       className={`@container glass-card group relative min-w-0 overflow-hidden rounded-3xl p-5 transition-[border-color,box-shadow] duration-300 hover:border-white/20 sm:p-6 md:p-7 ${className}`}
@@ -61,9 +63,10 @@ function RetroRobot() {
   const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
   const [wobble, setWobble] = useState(false);
   const [speech, setSpeech] = useState<string | null>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    // Only bind continuous mouse tracking on fine-pointer desktop devices
+    if (reduceMotion) return;
     if (typeof window === 'undefined' || !window.matchMedia('(pointer: fine)').matches) return;
 
     const handleMove = (e: MouseEvent) => {
@@ -89,13 +92,15 @@ function RetroRobot() {
 
     window.addEventListener('mousemove', handleMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMove);
-  }, []);
+  }, [reduceMotion]);
 
   const handleClick = () => {
     playTactileClick('thock');
-    setWobble(true);
+    if (!reduceMotion) {
+      setWobble(true);
+      setTimeout(() => setWobble(false), 600);
+    }
     setSpeech('BEEP! 0 DRIFT');
-    setTimeout(() => setWobble(false), 600);
     setTimeout(() => setSpeech(null), 2400);
   };
 
@@ -113,7 +118,7 @@ function RetroRobot() {
             initial={{ opacity: 0, y: 10, scale: 0.8 }}
             animate={{ opacity: 1, y: -24, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.8 }}
-            className="pointer-events-none absolute -top-4 z-20 rounded-full border border-[#F5B83D] bg-black/90 px-3 py-1 font-mono-tech text-[10px] font-bold text-[#F5B83D] shadow-[0_0_20px_rgba(245,184,61,0.5)]"
+            className="pointer-events-none absolute -top-4 z-20 rounded-full border border-[#F5B83D] bg-black/95 px-3 py-1 font-mono-tech text-[11px] font-bold text-[#F5B83D] shadow-[0_0_20px_rgba(245,184,61,0.5)]"
           >
             {speech}
           </motion.div>
@@ -124,13 +129,15 @@ function RetroRobot() {
         type="button"
         aria-label="Interactive robot: tap or click to animate"
         animate={
-          wobble
-            ? { y: [0, -18, 6, -6, 0], rotate: [0, -14, 12, -6, 0] }
-            : {
-                rotateX: headTilt.rotateX,
-                rotateY: headTilt.rotateY,
-                y: [0, -6, 0],
-              }
+          reduceMotion
+            ? undefined
+            : wobble
+              ? { y: [0, -18, 6, -6, 0], rotate: [0, -14, 12, -6, 0] }
+              : {
+                  rotateX: headTilt.rotateX,
+                  rotateY: headTilt.rotateY,
+                  y: [0, -6, 0],
+                }
         }
         transition={
           wobble
@@ -141,8 +148,8 @@ function RetroRobot() {
                 y: { repeat: Infinity, duration: 3.6, ease: 'easeInOut' },
               }
         }
-        whileHover={{ scale: 1.14 }}
-        whileTap={{ scale: 0.92 }}
+        whileHover={reduceMotion ? undefined : { scale: 1.12 }}
+        whileTap={reduceMotion ? undefined : { scale: 0.92 }}
         onClick={handleClick}
         data-cursor="hover"
         title="Interactive Robot: Click or tap me!"
@@ -151,7 +158,9 @@ function RetroRobot() {
         {/* Antenna with pulsing diode */}
         <div className="absolute -top-3 flex flex-col items-center">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00F0FF] opacity-80" />
+            {!reduceMotion && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00F0FF] opacity-80" />
+            )}
             <span className="relative h-2 w-2 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]" />
           </span>
           <div className="h-2 w-0.5 bg-zinc-800" />
@@ -160,9 +169,8 @@ function RetroRobot() {
         {/* Robot Face & Pupil Tracking */}
         <div className="relative">
           <Bot className="h-20 w-20 text-[#1a1206]" strokeWidth={1.6} />
-          {/* Tracking pupils inside the eye slit */}
           <motion.div
-            style={{ x: eyeOffset.x, y: eyeOffset.y }}
+            style={reduceMotion ? undefined : { x: eyeOffset.x, y: eyeOffset.y }}
             className="pointer-events-none absolute left-[26px] top-[29px] flex gap-[13px]"
           >
             <span className="h-2 w-2 rounded-full bg-[#00F0FF] shadow-[0_0_6px_#00F0FF]" />
@@ -211,16 +219,24 @@ function PlayableRetroTerminal() {
   const [activeCmdIdx, setActiveCmdIdx] = useState(0);
   const [typedChars, setTypedChars] = useState(0);
   const [running, setRunning] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const active = TERMINAL_COMMANDS[activeCmdIdx];
 
   const runCommand = (idx: number) => {
     setActiveCmdIdx(idx);
-    setTypedChars(0);
-    setRunning(true);
     playTactileClick('key');
 
     const cmdText = TERMINAL_COMMANDS[idx].fullCmd;
+    if (reduceMotion) {
+      setTypedChars(cmdText.length);
+      setRunning(false);
+      return;
+    }
+
+    setTypedChars(0);
+    setRunning(true);
+
     let charCount = 0;
     const interval = setInterval(() => {
       charCount += 3;
@@ -235,7 +251,7 @@ function PlayableRetroTerminal() {
 
   return (
     <motion.div
-      whileHover={{ scale: 1.015 }}
+      whileHover={reduceMotion ? undefined : { scale: 1.015 }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       className="relative mx-auto w-full max-w-sm min-w-0"
     >
@@ -243,7 +259,9 @@ function PlayableRetroTerminal() {
 
       {/* Interactive Command Switcher Tabs — 44px touch targets on mobile */}
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-400">RUN SCRIPT:</span>
+        <span className="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-[#a1a1aa]">
+          RUN SCRIPT:
+        </span>
         <div className="flex flex-wrap gap-1.5">
           {TERMINAL_COMMANDS.map((c, i) => (
             <button
@@ -251,9 +269,9 @@ function PlayableRetroTerminal() {
               type="button"
               onClick={() => runCommand(i)}
               data-cursor="hover"
-              className={`min-h-[44px] rounded-lg px-3 py-2 font-mono-tech text-xs transition-all md:min-h-0 md:rounded md:px-2.5 md:py-1 md:text-[10px] ${
+              className={`min-h-[44px] rounded-lg px-3 py-2 font-mono-tech text-xs transition-all lg:min-h-0 lg:rounded lg:px-2.5 lg:py-1 lg:text-[11px] ${
                 activeCmdIdx === i
-                  ? 'border border-[#00F0FF]/50 bg-[#00F0FF]/20 text-[#00F0FF] shadow-[0_0_12px_rgba(0,240,255,0.3)]'
+                  ? 'border border-[#00F0FF]/50 bg-[#00F0FF]/20 font-semibold text-[#00F0FF] shadow-[0_0_12px_rgba(0,240,255,0.3)]'
                   : 'border border-zinc-700/60 bg-zinc-800/80 text-zinc-300 hover:text-white'
               }`}
             >
@@ -271,13 +289,13 @@ function PlayableRetroTerminal() {
             <span className="h-2.5 w-2.5 rounded-full bg-amber-500/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/70" />
           </div>
-          <span className="font-mono-tech text-[10px] text-zinc-400">figma-mcp // zsh</span>
+          <span className="font-mono-tech text-[11px] text-[#a1a1aa]">figma-mcp // zsh</span>
           <button
             type="button"
             aria-label="Re-run command"
             onClick={() => runCommand(activeCmdIdx)}
             title="Re-run command"
-            className="grid h-9 w-9 place-items-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-[#00F0FF] md:h-6 md:w-6"
+            className="grid h-11 w-11 place-items-center rounded-lg text-zinc-300 hover:bg-white/10 hover:text-[#00F0FF] lg:h-8 lg:w-8"
           >
             <Play className="h-3.5 w-3.5 md:h-3 md:w-3" />
           </button>
@@ -294,9 +312,9 @@ function PlayableRetroTerminal() {
             {active.lines.map((line, idx) => (
               <motion.div
                 key={line.text}
-                initial={{ opacity: 0, x: -6 }}
+                initial={reduceMotion ? false : { opacity: 0, x: -6 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.15 + idx * 0.12 }}
+                transition={reduceMotion ? { duration: 0 } : { delay: 0.15 + idx * 0.12 }}
                 className={`break-words ${line.color}`}
               >
                 {line.text}
@@ -318,13 +336,15 @@ function PlayableRetroTerminal() {
 }
 
 function ShiftNudgeGauge() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="relative flex items-center justify-between gap-3">
       <div>
         <p className="font-mono-tech text-4xl font-bold text-white">
-          101<span className="text-lg text-zinc-400">pts</span>
+          101<span className="text-lg text-[#a1a1aa]">pts</span>
         </p>
-        <p className="mt-1 flex items-center gap-1.5 font-mono-tech text-xs tracking-[0.16em] text-[#00F0FF]">
+        <p className="mt-1 flex items-center gap-1.5 font-mono-tech text-xs font-medium tracking-[0.14em] text-[#00F0FF]">
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#00F0FF]" /> MAX CRITERIA
         </p>
       </div>
@@ -346,14 +366,14 @@ function ShiftNudgeGauge() {
             strokeWidth="4"
             fill="none"
             strokeDasharray="163.36"
-            initial={{ strokeDashoffset: 163.36 }}
+            initial={{ strokeDashoffset: reduceMotion ? 0 : 163.36 }}
             whileInView={{ strokeDashoffset: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
             strokeLinecap="round"
           />
         </svg>
-        <span className="absolute inset-0 grid place-items-center font-mono-tech text-[10px] font-bold text-[#00F0FF]">
+        <span className="absolute inset-0 grid place-items-center font-mono-tech text-[11px] font-bold text-[#f5f5f7]">
           100%
         </span>
       </div>
@@ -363,6 +383,8 @@ function ShiftNudgeGauge() {
 
 function TokenStackVisual() {
   const [hovered, setHovered] = useState(false);
+  const reduceMotion = useReducedMotion();
+
   return (
     <div
       role="button"
@@ -389,36 +411,54 @@ function TokenStackVisual() {
     >
       <div>
         <p className="font-mono-tech text-4xl font-bold text-white">
-          52+<span className="text-lg text-zinc-400">vars</span>
+          52+<span className="text-lg text-[#a1a1aa]">vars</span>
         </p>
-        <p className="mt-1 font-mono-tech text-xs tracking-[0.16em] text-emerald-400">
-          3-TIER MATRIX // SYNCED
+        <p className="mt-1 font-mono-tech text-xs font-medium tracking-[0.14em] text-emerald-400">
+          3-TIER MATRIX · SYNCED
         </p>
       </div>
-      <div className="relative h-14 w-24 shrink-0 [perspective:600px]">
-        {/* Layer 3: Component */}
+      <div className="relative h-16 w-28 shrink-0 [perspective:600px]">
+        {/* Layer 3: Component (topmost) */}
         <motion.div
-          animate={hovered ? { y: -16, rotateX: 20, scale: 1.05 } : { y: 0, rotateX: 25 }}
+          animate={
+            reduceMotion
+              ? undefined
+              : hovered
+                ? { y: -16, rotateX: 20, scale: 1.05 }
+                : { y: 0, rotateX: 25 }
+          }
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className=" absolute inset-x-0 top-0 grid h-7 place-items-center rounded-lg border border-[#00F0FF]/50 bg-[#00F0FF]/20 shadow-lg backdrop-blur-sm"
+          className="absolute inset-x-0 top-0 z-30 grid h-7 place-items-center rounded-lg border border-[#00F0FF]/60 bg-[#072b30] shadow-lg"
         >
-          <span className="font-mono-tech text-[9px] tracking-wider text-[#00F0FF]">COMPONENTS</span>
+          <span className="font-mono-tech text-[11px] font-medium tracking-wide text-[#00F0FF]">COMPONENTS</span>
         </motion.div>
         {/* Layer 2: Semantic */}
         <motion.div
-          animate={hovered ? { y: 0, rotateX: 20 } : { y: 6, rotateX: 25 }}
+          animate={
+            reduceMotion
+              ? undefined
+              : hovered
+                ? { y: 2, rotateX: 20 }
+                : { y: 12, rotateX: 25 }
+          }
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="absolute inset-x-0 top-0 grid h-7 place-items-center rounded-lg border border-emerald-400/50 bg-emerald-400/20 shadow-md backdrop-blur-sm"
+          className="absolute inset-x-0 top-0 z-20 grid h-7 place-items-center rounded-lg border border-emerald-400/60 bg-[#082c20] shadow-md"
         >
-          <span className="font-mono-tech text-[9px] tracking-wider text-emerald-400">SEMANTIC</span>
+          <span className="font-mono-tech text-[11px] font-medium tracking-wide text-emerald-400">SEMANTIC</span>
         </motion.div>
-        {/* Layer 1: Primitives */}
+        {/* Layer 1: Primitives (base) */}
         <motion.div
-          animate={hovered ? { y: 16, rotateX: 20, scale: 0.95 } : { y: 12, rotateX: 25 }}
+          animate={
+            reduceMotion
+              ? undefined
+              : hovered
+                ? { y: 20, rotateX: 20, scale: 0.95 }
+                : { y: 24, rotateX: 25 }
+          }
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="absolute inset-x-0 top-0 grid h-7 place-items-center rounded-lg border border-[#F5B83D]/50 bg-[#F5B83D]/20 shadow-sm backdrop-blur-sm"
+          className="absolute inset-x-0 top-0 z-10 grid h-7 place-items-center rounded-lg border border-[#F5B83D]/60 bg-[#2d2109] shadow-sm"
         >
-          <span className="font-mono-tech text-[9px] tracking-wider text-[#F5B83D]">PRIMITIVES</span>
+          <span className="font-mono-tech text-[11px] font-medium tracking-wide text-[#F5B83D]">PRIMITIVES</span>
         </motion.div>
       </div>
     </div>
@@ -428,30 +468,27 @@ function TokenStackVisual() {
 const Tags = ({ items }: { items: string[] }) => (
   <div className="flex flex-wrap gap-2">
     {items.map((t) => (
-      <motion.span
+      <span
         key={t}
-        whileHover={{ y: -2, scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onMouseEnter={() => playTactileClick('click')}
-        className="cursor-pointer rounded-full border border-[#27272a] px-3 py-1.5 font-mono-tech text-xs text-zinc-300 transition-colors hover:border-[#00F0FF]/60 hover:text-white md:py-1 md:text-[10px]"
+        className="rounded-full border border-[#27272a] bg-[#16161b] px-3 py-1.5 font-mono-tech text-xs font-medium text-[#d4d4d8] md:py-1 md:text-[11px]"
       >
         {t}
-      </motion.span>
+      </span>
     ))}
   </div>
 );
 
 export default function BentoGrid() {
   return (
-    <section id="services" className="py-20 md:py-32">
+    <section id="services" className="scroll-mt-24 py-14 md:py-28">
       <div className="mx-auto w-full max-w-[1400px] px-4 md:px-8 lg:px-10">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 md:mb-12 md:flex-row md:items-end">
           <MaskedLines
             className="font-display text-[clamp(2rem,6vw,5rem)] uppercase leading-[0.9] tracking-[-0.03em]"
             lines={[<>Core</>, <span className="text-zinc-500">Capabilities</span>]}
           />
-          <span className="font-mono-tech text-xs tracking-[0.25em] text-zinc-400">
-            02 — CAPABILITIES
+          <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[#a1a1aa]">
+            CAPABILITIES &amp; SYSTEMS
           </span>
         </div>
 
@@ -459,8 +496,8 @@ export default function BentoGrid() {
           <TiltCard className="md:col-span-4 md:row-span-2" accent="#F5B83D">
             <div className="flex h-full flex-col gap-6 md:flex-row md:items-center md:gap-8">
               <div className="flex flex-1 flex-col gap-5">
-                <span className="font-mono-tech text-xs tracking-[0.2em] text-[#F5B83D] md:tracking-[0.25em]">
-                  // 01 — DESIGN SYSTEMS ARCHITECTURE
+                <span className="font-mono-tech text-xs font-medium tracking-[0.2em] text-[#F5B83D]">
+                  DESIGN SYSTEMS ARCHITECTURE
                 </span>
                 <h3 className="font-syne text-3xl font-extrabold leading-none sm:text-4xl md:text-5xl">
                   Three-Tier<br />Tokens
@@ -469,12 +506,12 @@ export default function BentoGrid() {
                   text="Primitives → Semantic Aliases → Component tokens. Single source of truth connecting Figma Variables directly to typed React 19 prop APIs."
                   accents={{
                     Primitives: '#F5B83D',
-                    Semantic: '#10B981',
+                    Semantic: '#F5B83D',
                     Component: '#00F0FF',
                     Variables: '#F5B83D',
                     React: '#00F0FF',
                   }}
-                  className="max-w-sm text-base leading-relaxed text-zinc-300 md:text-sm"
+                  className="max-w-sm text-[17px] leading-[1.47] tracking-[-0.022em] text-[#d4d4d8] md:text-sm md:leading-relaxed"
                 />
                 <Tags items={['Figma Tokens', 'Token Studio', 'Auto-Layout 5.0', 'React 19', 'Storybook', 'Tailwind v4']} />
               </div>
@@ -483,20 +520,20 @@ export default function BentoGrid() {
           </TiltCard>
 
           <TiltCard className="md:col-span-2" accent="#00F0FF">
-            <Sliders className="mb-5 h-6 w-6 text-[#00F0FF]" />
+            <Sliders className="mb-5 h-6 w-6 text-[#a1a1aa]" />
             <ShiftNudgeGauge />
             <ParallaxFade distance={20}>
-              <p className="mt-4 text-base leading-relaxed text-zinc-300 md:text-sm">
+              <p className="mt-4 text-[17px] leading-[1.47] tracking-[-0.022em] text-[#d4d4d8] md:text-sm md:leading-relaxed">
                 Automated visual inspection across Layout, Typography, Contrast &amp; Feedback states.
               </p>
             </ParallaxFade>
           </TiltCard>
 
-          <TiltCard className="md:col-span-2" accent="#10B981">
-            <Layers className="mb-5 h-6 w-6 text-emerald-400" />
+          <TiltCard className="md:col-span-2" accent="#00F0FF">
+            <Layers className="mb-5 h-6 w-6 text-[#a1a1aa]" />
             <TokenStackVisual />
             <ParallaxFade distance={20}>
-              <p className="mt-4 text-base leading-relaxed text-zinc-300 md:text-sm">
+              <p className="mt-4 text-[17px] leading-[1.47] tracking-[-0.022em] text-[#d4d4d8] md:text-sm md:leading-relaxed">
                 Multi-state interactive components synced between Figma Auto-Layout and React DOM.
               </p>
             </ParallaxFade>
@@ -504,8 +541,8 @@ export default function BentoGrid() {
 
           <TiltCard className="md:col-span-3" accent="#00F0FF">
             <div className="flex h-full flex-col gap-5 md:gap-6">
-              <span className="font-mono-tech text-xs tracking-[0.2em] text-[#00F0FF] md:tracking-[0.25em]">
-                // 02 — AGENTIC WORKFLOWS
+              <span className="font-mono-tech text-xs font-medium tracking-[0.2em] text-[#a1a1aa]">
+                AGENTIC WORKFLOWS
               </span>
               <h3 className="font-syne text-3xl font-extrabold leading-none sm:text-4xl">
                 Claude Code<br />+ Figma MCP
@@ -515,35 +552,33 @@ export default function BentoGrid() {
             </div>
           </TiltCard>
 
-          <TiltCard className="md:col-span-3" accent="#5865F2">
+          <TiltCard className="md:col-span-3" accent="#F5B83D">
             <div className="mb-5 flex items-center justify-between">
-              <span className="font-mono-tech text-xs tracking-[0.2em] text-[#8b93ff] md:tracking-[0.25em]">
-                // TECH ARSENAL — {TECH_ARSENAL.length}
+              <span className="font-mono-tech text-xs font-medium tracking-[0.2em] text-[#a1a1aa]">
+                TECHNICAL ARSENAL ({TECH_ARSENAL.length})
               </span>
-              <Terminal className="h-5 w-5 text-zinc-400" />
+              <Terminal className="h-5 w-5 text-[#a1a1aa]" />
             </div>
             <div className="flex flex-wrap gap-2">
               {TECH_ARSENAL.map((t) => (
-                <motion.span
+                <span
                   key={t.name}
-                  whileHover={{ y: -2, scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onMouseEnter={() => playTactileClick('click')}
-                  className={`cursor-pointer rounded-md border px-2.5 py-1.5 font-mono-tech text-xs transition-colors md:py-1 ${
+                  className={`rounded-md border px-2.5 py-1.5 font-mono-tech text-xs font-medium md:py-1 md:text-[11px] ${
                     t.level === 'Production'
-                      ? 'border-zinc-700 text-zinc-200 hover:border-[#8b93ff] hover:text-white'
-                      : 'border-[#27272a] text-zinc-400 hover:border-zinc-500 hover:text-zinc-200'
+                      ? 'border-zinc-700 bg-[#16161b] text-[#f5f5f7]'
+                      : 'border-[#27272a] bg-[#111115] text-[#a1a1aa]'
                   }`}
                 >
                   {t.name}
-                </motion.span>
+                </span>
               ))}
             </div>
             <a
               href="#field-notes"
-              className="mt-5 inline-flex min-h-[44px] items-center gap-1 font-mono-tech text-xs text-zinc-300 hover:text-[#00F0FF]"
+              className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 font-sans-tight text-sm font-semibold text-[#00F0FF] transition-colors hover:text-white"
             >
-              See design systems in production <ArrowUpRight className="h-3.5 w-3.5" />
+              <span>See Design Systems in Production</span>
+              <ArrowUpRight className="h-4 w-4" />
             </a>
           </TiltCard>
         </div>
