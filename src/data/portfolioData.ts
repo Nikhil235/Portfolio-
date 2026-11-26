@@ -1,11 +1,10 @@
 // Bundled via Vite static imports -> hashed URLs in /assets.
-import tokenSearchbarImage from '../assets/token-searchbar-system.jpg';
+import tokenArchitectureImg from '../assets/token-architecture-diagram.svg';
 import xauproImg from '../assets/projects/xaupro-dashboard.jpg';
 import uiChecklistAppImg from '../assets/projects/ui-checklist-app.jpg';
 import oliCoffeeImg from '../assets/projects/oli-coffee.jpg';
 import solaraFieldsImg from '../assets/projects/solara-fields.jpg';
 import arborCrmImg from '../assets/projects/arbor-crm.jpg';
-import shapeFrameworkImage from '../assets/shape-framework-diagram.svg';
 import captainAtTheHelmImg from '../assets/sketches/captain-at-the-helm.jpg';
 import blueFlameImg from '../assets/sketches/blue-flame.jpg';
 import studiesInContrastImg from '../assets/sketches/studies-in-contrast.jpg';
@@ -33,11 +32,15 @@ export interface ExperienceItem {
 export interface BlogPost {
   id: string;
   tag: string;
+  projectType: 'Self-initiated';
   date: string;
   title: string;
+  role: string;
+  outcome: string;
   excerpt: string;
   image: string;
   accentColor: string;
+  darkSurface?: boolean;
   liveUrl?: string;
   problem: string;
   designDecision: string;
@@ -78,6 +81,7 @@ export const HERO_DATA = {
     linkedin: 'https://linkedin.com',
     instagram: 'https://instagram.com',
     email: 'nikhilarjun.design@gmail.com',
+    resume: '/resume.pdf',
   },
   quantProject: {
     label: 'quantitative trading tools',
@@ -142,7 +146,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     description:
       'Mapped primitives, semantic aliases, and component states across Figma Variables and typed React APIs, backed by practical QA tooling.',
     stack: ['Figma Variables', 'Token Studio', 'React', 'TypeScript', 'Storybook'],
-    previewImage: tokenSearchbarImage,
+    previewImage: tokenArchitectureImg,
     liveUrl: '#field-notes',
   },
   {
@@ -163,94 +167,13 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
 
 export const FEATURED_BLOGS: BlogPost[] = [
   {
-    id: 'xaupro-terminal',
-    tag: 'Fintech',
-    date: '2025',
-    title: 'XAUPro: Gold Trading & Signal Workspace',
-    excerpt:
-      'Dark paper-trading terminal combining multi-timeframe XAU/USD views, macro intelligence filters, and risk tracking.',
-    image: xauproImg,
-    accentColor: '#d9a441',
-    liveUrl: 'https://inv-pro-sable.vercel.app/',
-    problem:
-      'Retail gold traders bounce between disconnected chart windows, news streams, and spreadsheets, making simulated execution hard to verify.',
-    designDecision:
-      'Consolidated 1M to 4H simulated tick feeds, macro sentiment filters, paper sizing, and execution logs inside a calm dark layout.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TradingView UI', 'Vercel'],
-    content: [
-      'Multi-timeframe simulated XAU/USD workspace covering 1M, 5M, 15M, 1H, and 4H intervals.',
-      'Macro news intelligence view with impact and asset filters alongside paper position risk tracking.',
-      'Dedicated views for Signals, Paper Trades, Journal, Performance, Risk Alerts, and Execution Logs.',
-    ],
-  },
-  {
-    id: 'ui-checklist',
-    tag: 'Design Tool',
-    date: '2025',
-    title: 'The 101-Point UI Checklist',
-    excerpt:
-      'Interactive visual QA review suite covering typography, layout, color, imagery, and UI tactics with client-side persistence.',
-    image: uiChecklistAppImg,
-    accentColor: '#d9a441',
-    liveUrl: 'https://ui-checklist-woad.vercel.app/',
-    problem:
-      'Static design QA lists get skipped during fast handoffs because reviewers cannot track progress or record screen notes.',
-    designDecision:
-      'Organized 101 review criteria across 8 sidebar categories with rapid tri-state grading, inline notes, search, and report export.',
-    stack: ['React', 'TypeScript', 'LocalStorage', 'Report Export', 'Vercel'],
-    content: [
-      '101 practical checks grouped into Start, Typography, Layout, Color, Style, Imagery, Elements, and Tactics.',
-      'Tri-state grading (Yes, Partial, Needs work, N/A) paired with reviewer notes and live completion tracking.',
-      'Automatic LocalStorage save state and exportable review summaries for engineering handoff.',
-    ],
-  },
-  {
-    id: 'oli-coffee',
-    tag: 'Hospitality',
-    date: '2025',
-    title: 'Oli Coffee: Konkan Roastery & Cafe',
-    excerpt:
-      'Editorial site for a Kolhapur specialty cafe pairing Ratnagiri Estate provenance with a bilingual welcome and curated menu.',
-    image: oliCoffeeImg,
-    accentColor: '#d9a441',
-    liveUrl: 'https://oli-coffee.vercel.app/',
-    problem:
-      'Neighborhood cafes often settle for generic ordering templates that hide coffee origin stories and regional identity.',
-    designDecision:
-      'Combined a fast bilingual English and Marathi welcome screen (with instant skip) with warm serif typography and estate traceability cards.',
-    stack: ['React', 'Editorial Typography', 'Framer Motion', 'Responsive UI', 'Vercel'],
-    content: [
-      'Bilingual welcome overlay with instant skip leading cleanly into the main Kolhapur storefront.',
-      'Ratnagiri Estate micro-lot storytelling highlighting Western Ghats shade-grown coffee.',
-      'Curated Konkan menu featuring Kokum Citrus Cold Brew, Alphonso Mango Shake, and Hot Kokum Ginger Kadha.',
-    ],
-  },
-  {
-    id: 'solara-fields',
-    tag: 'Climate Tech',
-    date: '2025',
-    title: 'Solara Fields: Agrivoltaic Scenario Modeler',
-    excerpt:
-      'Interactive pitch calculator modeling crop yield retention (103.1%), solar output (17,868 MWh), and water savings live.',
-    image: solaraFieldsImg,
-    accentColor: '#d9a441',
-    liveUrl: 'https://solara-fields.vercel.app/',
-    problem:
-      'Agrivoltaic pitches stall when landowners ask what changes with different panel density and presenters are stuck in offline spreadsheets.',
-    designDecision:
-      'Placed adjustable project inputs right beside modeled dual-yield metrics in a crisp daylight palette built for live walkthroughs.',
-    stack: ['React', 'Scenario Modeling', 'Interactive Inputs', 'Tailwind CSS', 'Vercel'],
-    content: [
-      'Side-by-side input controls and live output metrics so scenarios adjust smoothly during meetings.',
-      'Quantifies crop yield retention, annual MWh solar generation, and irrigation water savings clearly.',
-      'Clean daylight hierarchy designed for non-technical landowners and investors.',
-    ],
-  },
-  {
     id: 'arbor-crm',
     tag: 'B2B SaaS',
+    projectType: 'Self-initiated',
     date: '2025',
     title: 'Arbor CRM: Calm Sales & Pipeline Platform',
+    role: 'Design & React build',
+    outcome: '5-view interactive CRM preview + Cmd+K palette',
     excerpt:
       'SaaS flagship with an embedded interactive workspace showing unified customer timelines, automated routing, and Cmd+K search.',
     image: arborCrmImg,
@@ -268,14 +191,115 @@ export const FEATURED_BLOGS: BlogPost[] = [
     ],
   },
   {
+    id: 'solara-fields',
+    tag: 'Climate Tech',
+    projectType: 'Self-initiated',
+    date: '2025',
+    title: 'Solara Fields: Agrivoltaic Scenario Modeler',
+    role: 'Design & React build',
+    outcome: 'Live agrivoltaic yield & MWh pitch calculator',
+    excerpt:
+      'Interactive pitch calculator modeling crop yield retention (103.1%), solar output (17,868 MWh), and water savings live.',
+    image: solaraFieldsImg,
+    accentColor: '#d9a441',
+    liveUrl: 'https://solara-fields.vercel.app/',
+    problem:
+      'Agrivoltaic pitches stall when landowners ask what changes with different panel density and presenters are stuck in offline spreadsheets.',
+    designDecision:
+      'Placed adjustable project inputs right beside modeled dual-yield metrics in a crisp daylight palette built for live walkthroughs.',
+    stack: ['React', 'Scenario Modeling', 'Interactive Inputs', 'Tailwind CSS', 'Vercel'],
+    content: [
+      'Side-by-side input controls and live output metrics so scenarios adjust smoothly during meetings.',
+      'Quantifies crop yield retention, annual MWh solar generation, and irrigation water savings clearly.',
+      'Clean daylight hierarchy designed for non-technical landowners and investors.',
+    ],
+  },
+  {
+    id: 'oli-coffee',
+    tag: 'Hospitality',
+    projectType: 'Self-initiated',
+    date: '2025',
+    title: 'Oli Coffee: Konkan Roastery & Cafe',
+    role: 'Design & React build',
+    outcome: 'Bilingual EN/MR storefront + estate menu',
+    excerpt:
+      'Editorial site for a Kolhapur specialty cafe pairing Ratnagiri Estate provenance with a bilingual welcome and curated menu.',
+    image: oliCoffeeImg,
+    accentColor: '#d9a441',
+    liveUrl: 'https://oli-coffee.vercel.app/',
+    problem:
+      'Neighborhood cafes often settle for generic ordering templates that hide coffee origin stories and regional identity.',
+    designDecision:
+      'Combined a fast bilingual English and Marathi welcome screen (with instant skip) with warm serif typography and estate traceability cards.',
+    stack: ['React', 'Editorial Typography', 'Framer Motion', 'Responsive UI', 'Vercel'],
+    content: [
+      'Bilingual welcome overlay with instant skip leading cleanly into the main Kolhapur storefront.',
+      'Ratnagiri Estate micro-lot storytelling highlighting Western Ghats shade-grown coffee.',
+      'Curated Konkan menu featuring Kokum Citrus Cold Brew, Alphonso Mango Shake, and Hot Kokum Ginger Kadha.',
+    ],
+  },
+  {
+    id: 'ui-checklist',
+    tag: 'Design Tool',
+    projectType: 'Self-initiated',
+    date: '2025',
+    title: 'The 101-Point UI Checklist',
+    role: 'Design & React build',
+    outcome: '101 persisted QA checks across 8 categories',
+    excerpt:
+      'Interactive visual QA review suite covering typography, layout, color, imagery, and UI tactics with client-side persistence.',
+    image: uiChecklistAppImg,
+    accentColor: '#d9a441',
+    liveUrl: 'https://ui-checklist-woad.vercel.app/',
+    problem:
+      'Static design QA lists get skipped during fast handoffs because reviewers cannot track progress or record screen notes.',
+    designDecision:
+      'Organized 101 review criteria across 8 sidebar categories with rapid tri-state grading, inline notes, search, and report export.',
+    stack: ['React', 'TypeScript', 'LocalStorage', 'Report Export', 'Vercel'],
+    content: [
+      '101 practical checks grouped into Start, Typography, Layout, Color, Style, Imagery, Elements, and Tactics.',
+      'Tri-state grading (Yes, Partial, Needs work, N/A) paired with reviewer notes and live completion tracking.',
+      'Automatic LocalStorage save state and exportable review summaries for engineering handoff.',
+    ],
+  },
+  {
+    id: 'xaupro-terminal',
+    tag: 'Fintech',
+    projectType: 'Self-initiated',
+    date: '2025',
+    title: 'XAUPro: Gold Trading & Signal Workspace',
+    role: 'Design & React build',
+    outcome: 'Multi-timeframe workspace + macro signal filters',
+    excerpt:
+      'Dark paper-trading terminal combining multi-timeframe XAU/USD views, macro intelligence filters, and risk tracking.',
+    image: xauproImg,
+    accentColor: '#d9a441',
+    darkSurface: true,
+    liveUrl: 'https://inv-pro-sable.vercel.app/',
+    problem:
+      'Retail gold traders bounce between disconnected chart windows, news streams, and spreadsheets, making simulated execution hard to verify.',
+    designDecision:
+      'Consolidated 1M to 4H simulated tick feeds, macro sentiment filters, paper sizing, and execution logs inside a calm dark layout.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'TradingView UI', 'Vercel'],
+    content: [
+      'Multi-timeframe simulated XAU/USD workspace covering 1M, 5M, 15M, 1H, and 4H intervals.',
+      'Macro news intelligence view with impact and asset filters alongside paper position risk tracking.',
+      'Dedicated views for Signals, Paper Trades, Journal, Performance, Risk Alerts, and Execution Logs.',
+    ],
+  },
+  {
     id: 'my-design-system',
     tag: 'Design Systems',
+    projectType: 'Self-initiated',
     date: '2024',
     title: 'Three-Tier Token Architecture & Variant Matrix',
+    role: 'Systems architecture',
+    outcome: '52 typed UI states across Figma & React 19',
     excerpt:
       'Figma Auto-Layout and React component architecture mapping primitive, semantic, and component tokens across 52 UI states.',
-    image: tokenSearchbarImage,
+    image: tokenArchitectureImg,
     accentColor: '#d9a441',
+    darkSurface: true,
     liveUrl: 'https://github.com/Nikhil235',
     problem:
       'Hardcoded hex values and ad-hoc component states cause quiet visual drift between design files and shipped React builds.',
@@ -422,30 +446,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     credentialId: 'ART-SKETCH-07',
     image: nadalRallyPanelImg,
     span: 'md:col-span-4',
-    accent: '#d9a441',
-  },
-  {
-    id: 'gal-03',
-    title: 'Three-Tier Token Architecture & 16-Variant SearchBar',
-    subtitle: 'Primitive color swatches mapped to semantic aliases and component tokens across 16 SearchBar states.',
-    issuerOrEvent: 'Design System Documentation',
-    date: '2024',
-    category: 'Design System',
-    credentialId: 'DS-TOKENS-2024',
-    image: tokenSearchbarImage,
-    span: 'md:col-span-6',
-    accent: '#d9a441',
-  },
-  {
-    id: 'gal-04',
-    title: 'S.H.A.P.E. Digital Product Methodology',
-    subtitle: 'Strategy, Hierarchy, Aesthetics, Platform, and Evolve: execution framework from problem framing to automated UI checks.',
-    issuerOrEvent: 'Product Engineering Notes',
-    date: '2024',
-    category: 'Methodology',
-    credentialId: 'SHAPE-FRAMEWORK',
-    image: shapeFrameworkImage,
-    span: 'md:col-span-6',
     accent: '#d9a441',
   },
 ];

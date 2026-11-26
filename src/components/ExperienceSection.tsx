@@ -9,6 +9,7 @@ import {
   BlurDissolvePanel,
   EyebrowReveal,
   MaskedRevealLine,
+  ScrollTextReveal,
   SectionDivider,
   SubtitleReveal,
 } from './EditorialMotion';
@@ -55,42 +56,44 @@ function ExperienceList() {
                 }`}
               />
 
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs text-[#71717a]">
-                <span>
-                  {e.index} · {e.organization}
-                </span>
-                <span>{e.period}</span>
-              </div>
-
-              <div className="mt-2.5 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="font-sans-tight text-xl font-semibold tracking-tight text-[#f2efe9]">
-                    {e.role}
-                  </h3>
-                  <p className="mt-0.5 font-mono-tech text-xs text-[#71717a]">{e.location}</p>
+              <ScrollTextReveal delay={i * 0.055}>
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs text-[#94949e]">
+                  <span>
+                    {e.index} · {e.organization}
+                  </span>
+                  <span>{e.period}</span>
                 </div>
 
-                {e.liveUrl && (
-                  <a
-                    href={e.liveUrl}
-                    onClick={(ev) => {
-                      ev.stopPropagation();
-                      playTactileClick('thock');
-                    }}
-                    aria-label={`View Selected Work from ${e.role}`}
-                    title="Jump to Selected Work"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/10 text-[#a1a1aa] transition-colors hover:border-white/30 hover:text-[#f2efe9] lg:h-9 lg:w-9"
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
+                <div className="mt-2.5 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-sans-tight text-xl font-semibold tracking-tight text-[#f2efe9]">
+                      {e.role}
+                    </h3>
+                    <p className="mt-0.5 font-mono-tech text-xs text-[#94949e]">{e.location}</p>
+                  </div>
 
-              <p className="mt-3 text-[15px] leading-relaxed text-[#a1a1aa]">{e.impact}</p>
+                  {e.liveUrl && (
+                    <a
+                      href={e.liveUrl}
+                      onClick={(ev) => {
+                        ev.stopPropagation();
+                        playTactileClick('thock');
+                      }}
+                      aria-label={`View Selected Work from ${e.role}`}
+                      title="Jump to Selected Work"
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/10 text-[#b4b4bc] transition-colors hover:border-white/30 hover:text-[#f2efe9] lg:h-9 lg:w-9"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
 
-              <p className="mt-3 font-mono-tech text-xs text-[#71717a]">
-                {e.stack.join(' · ')}
-              </p>
+                <p className="mt-3 text-[15.5px] leading-relaxed text-[#b4b4bc]">{e.impact}</p>
+
+                <p className="mt-3 font-mono-tech text-xs text-[#94949e]">
+                  {e.stack.join(' · ')}
+                </p>
+              </ScrollTextReveal>
             </div>
           );
         })}
@@ -102,7 +105,7 @@ function ExperienceList() {
           panelKey={activeItem.id}
           className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#131316]"
         >
-          <div className="aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#0b0b0c]">
+          <div className="aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#141418]">
             <SafeImage
               src={activeItem.previewImage}
               alt={`${activeItem.role} preview`}
@@ -112,13 +115,13 @@ function ExperienceList() {
           </div>
 
           <div className="p-5 sm:p-6">
-            <div className="font-mono-tech text-xs text-[#71717a]">
+            <div className="font-mono-tech text-xs text-[#94949e]">
               {activeItem.organization} · {activeItem.period}
             </div>
             <h4 className="font-sans-tight mt-1.5 text-lg font-semibold text-[#f2efe9]">
               {activeItem.role}
             </h4>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#a1a1aa]">{activeItem.description}</p>
+            <p className="mt-2 text-[15.5px] leading-relaxed text-[#b4b4bc]">{activeItem.description}</p>
           </div>
         </BlurDissolvePanel>
       </div>
@@ -128,10 +131,12 @@ function ExperienceList() {
 
 function CaseStudyCard({
   b,
+  index,
   isSelected,
   onSelect,
 }: {
   b: BlogPost;
+  index: number;
   isSelected: boolean;
   onSelect: () => void;
 }) {
@@ -147,42 +152,65 @@ function CaseStudyCard({
         isSelected ? 'border-[#d9a441]/60' : 'border-white/[0.08] hover:border-white/20'
       }`}
     >
-      <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#0b0b0c]">
-        <SafeImage
-          src={b.image}
-          accent={b.accentColor}
-          alt={b.title}
-          width={1280}
-          height={720}
-          loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-        />
+      <div
+        className={`aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] ${
+          b.darkSurface ? 'bg-[#1c1c22] p-2.5 sm:p-3' : 'bg-[#0b0b0c]'
+        }`}
+      >
+        <div
+          className={`h-full w-full overflow-hidden ${
+            b.darkSurface ? 'rounded-lg border border-white/15 bg-[#101013]' : ''
+          }`}
+        >
+          <SafeImage
+            src={b.image}
+            accent={b.accentColor}
+            alt={b.title}
+            width={1280}
+            height={720}
+            loading="lazy"
+            className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${
+              b.darkSurface ? 'object-contain' : 'object-cover object-top'
+            }`}
+          />
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div>
-          <div className="mb-2.5 font-mono-tech text-xs text-[#71717a]">
-            {b.tag} · {b.date}
+        <ScrollTextReveal delay={(index % 2) * 0.06}>
+          <div className="mb-2.5 font-mono-tech text-xs text-[#94949e]">
+            {b.tag} · {b.projectType} · {b.date}
           </div>
           <h3 className="font-sans-tight text-xl font-semibold leading-snug tracking-tight text-[#f2efe9]">
             {b.title}
           </h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-[#a1a1aa]">{b.excerpt}</p>
-        </div>
+          <p className="mt-2 text-[15.5px] leading-relaxed text-[#b4b4bc]">{b.excerpt}</p>
+
+          <dl className="mt-4 space-y-1 border-t border-white/[0.07] pt-3 text-[13px] leading-snug">
+            <div className="flex flex-wrap gap-x-1.5">
+              <dt className="font-mono-tech text-[#94949e]">Role:</dt>
+              <dd className="text-[#e4e4e7]">{b.role}</dd>
+            </div>
+            <div className="flex flex-wrap gap-x-1.5">
+              <dt className="font-mono-tech text-[#94949e]">Outcome:</dt>
+              <dd className="text-[#e4e4e7]">{b.outcome}</dd>
+            </div>
+          </dl>
+        </ScrollTextReveal>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-4">
           <button
             type="button"
             aria-pressed={isSelected}
-            aria-label={`Inspect spec for ${b.title}`}
+            aria-label={`Read case study for ${b.title}`}
             onClick={(e) => {
               e.stopPropagation();
               playTactileClick('thock');
               onSelect();
             }}
-            className="inline-flex min-h-[44px] items-center rounded-lg border border-white/12 px-3.5 py-2 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:border-white/30"
+            className="inline-flex min-h-[44px] items-center rounded-lg border border-white/15 px-3.5 py-2 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:border-white/35"
           >
-            <span>{isSelected ? 'Inspecting' : 'Inspect spec'}</span>
+            <span>{isSelected ? 'Reading' : 'Read case study'}</span>
           </button>
 
           {b.liveUrl && (
@@ -195,7 +223,7 @@ function CaseStudyCard({
                 playTactileClick('thock');
               }}
               aria-label={`Visit ${b.title} live`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 px-2 py-2 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:text-[#d9a441]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-2.5 py-2 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:text-[#d9a441]"
             >
               <span>{isRepo ? 'GitHub' : 'Live site'}</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -278,23 +306,24 @@ export function FieldNotesGrid() {
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
         <div className="mb-10 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end">
           <div>
-            <EyebrowReveal className="font-mono-tech mb-2.5 block text-xs tracking-[0.14em] text-[#71717a]">
-              Work
+            <EyebrowReveal className="font-mono-tech mb-2.5 block text-xs uppercase tracking-[0.14em] text-[#94949e]">
+              01 · Work
             </EyebrowReveal>
             <h2 className="font-sans-tight text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#f2efe9]">
               <MaskedRevealLine>Selected work</MaskedRevealLine>
             </h2>
           </div>
-          <SubtitleReveal className="max-w-md text-[15px] leading-relaxed text-[#a1a1aa]">
-            Five live shipped web apps and a three-tier token system. Inspect any build or open the live site.
+          <SubtitleReveal className="max-w-md text-[15.5px] leading-relaxed text-[#b4b4bc]">
+            Five live shipped web apps and a three-tier token system. Read any case study or open the live site.
           </SubtitleReveal>
         </div>
 
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-          {FEATURED_BLOGS.map((b) => (
+          {FEATURED_BLOGS.map((b, idx) => (
             <CaseStudyCard
               key={b.id}
               b={b}
+              index={idx}
               isSelected={b.id === activeStudyId}
               onSelect={() => setActiveStudyId(b.id)}
             />
@@ -328,7 +357,7 @@ export function FieldNotesGrid() {
               <div className="min-w-0 flex-1">
                 <BlurDissolvePanel panelKey={activeStudy.id} className="min-w-0">
                   <span className="font-mono-tech text-xs text-[#d9a441]">
-                    {activeStudy.tag} · {activeStudy.date}
+                    {activeStudy.tag} · {activeStudy.projectType} · {activeStudy.date}
                   </span>
                   <h3
                     id={dialogTitleId}
@@ -336,6 +365,9 @@ export function FieldNotesGrid() {
                   >
                     {activeStudy.title}
                   </h3>
+                  <p className="mt-1.5 font-mono-tech text-xs text-[#b4b4bc]">
+                    {activeStudy.role} · {activeStudy.outcome}
+                  </p>
                 </BlurDissolvePanel>
               </div>
               <button
@@ -363,11 +395,11 @@ export function FieldNotesGrid() {
 
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="rounded-xl border border-white/[0.08] bg-[#131316] p-4">
-                  <span className="font-mono-tech block text-xs text-[#71717a]">Problem</span>
+                  <span className="font-mono-tech block text-xs text-[#94949e]">Problem</span>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-[#d4d4d8]">{activeStudy.problem}</p>
                 </div>
                 <div className="rounded-xl border border-white/[0.08] bg-[#131316] p-4">
-                  <span className="font-mono-tech block text-xs text-[#71717a]">Design decision</span>
+                  <span className="font-mono-tech block text-xs text-[#94949e]">Design decision</span>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-[#d4d4d8]">
                     {activeStudy.designDecision}
                   </p>
@@ -385,7 +417,7 @@ export function FieldNotesGrid() {
                 ))}
               </ul>
 
-              <div className="mt-4 font-mono-tech text-xs text-[#71717a]">
+              <div className="mt-4 font-mono-tech text-xs text-[#94949e]">
                 Stack: {activeStudy.stack.join(' · ')}
               </div>
             </BlurDissolvePanel>
@@ -407,7 +439,7 @@ export function FieldNotesGrid() {
                     </span>
                     <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </a>
-                  <span className="font-mono-tech text-xs text-[#71717a]">
+                  <span className="font-mono-tech text-xs text-[#94949e]">
                     {new URL(activeStudy.liveUrl).host}
                   </span>
                 </div>
@@ -417,7 +449,7 @@ export function FieldNotesGrid() {
 
               {total > 1 && (
                 <div className="flex items-center gap-2 font-mono-tech text-xs">
-                  <span className="tabular-nums text-[#a1a1aa]">
+                  <span className="tabular-nums text-[#b4b4bc]">
                     {String(activeIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
                   </span>
                   <button
@@ -453,15 +485,15 @@ export default function ExperienceSection() {
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
         <div className="mb-10 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end">
           <div>
-            <EyebrowReveal className="font-mono-tech mb-2.5 block text-xs tracking-[0.14em] text-[#71717a]">
-              Timeline
+            <EyebrowReveal className="font-mono-tech mb-2.5 block text-xs uppercase tracking-[0.14em] text-[#94949e]">
+              03 · Experience
             </EyebrowReveal>
             <h2 className="font-sans-tight text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#f2efe9]">
               <MaskedRevealLine>Experience</MaskedRevealLine>
             </h2>
           </div>
-          <SubtitleReveal className="max-w-md text-[15px] leading-relaxed text-[#a1a1aa]">
-            Select any chapter to preview the work behind it.
+          <SubtitleReveal className="max-w-md text-[15.5px] leading-relaxed text-[#b4b4bc]">
+            Click, tap, or press Enter on any chapter to preview the work behind it.
           </SubtitleReveal>
         </div>
         <ExperienceList />

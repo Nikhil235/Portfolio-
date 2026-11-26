@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
-import { Mail, Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowDownToLine, Mail, Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 import { HERO_DATA } from '../data/portfolioData';
 import { playTactileClick, toggleSound, isSoundEnabled } from '../hooks/useSound';
@@ -118,7 +118,10 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
           <span className="font-sans-tight text-sm font-semibold tracking-tight text-[#f2efe9]">
             {HERO_DATA.name}
           </span>
-          <span className="hidden font-mono-tech text-xs tabular-nums text-[#71717a] sm:inline">
+          <span
+            aria-hidden="true"
+            className="hidden font-mono-tech text-xs tabular-nums text-[#94949e] sm:inline"
+          >
             {timeLabel}
           </span>
         </button>
@@ -139,7 +142,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
                     onNav(l.href);
                   }}
                   className={`relative min-h-[44px] px-3 py-2 font-sans-tight text-[13px] font-medium transition-colors lg:min-h-[36px] ${
-                    isActive ? 'text-[#f2efe9]' : 'text-[#a1a1aa] hover:text-[#f2efe9]'
+                    isActive ? 'text-[#f2efe9]' : 'text-[#b4b4bc] hover:text-[#f2efe9]'
                   }`}
                 >
                   {l.label}
@@ -165,6 +168,18 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
 
         {/* Subtle Utility & Mobile Drawer Toggle */}
         <div className="flex shrink-0 items-center gap-1">
+          <a
+            href={s.resume}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Résumé PDF"
+            onClick={() => playTactileClick('click')}
+            className="hidden min-h-[44px] items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 font-sans-tight text-xs font-medium text-[#f2efe9] transition-colors hover:border-[#d9a441] hover:text-[#d9a441] sm:inline-flex lg:min-h-[36px]"
+          >
+            <span>Résumé</span>
+            <ArrowDownToLine className="h-3.5 w-3.5 shrink-0" />
+          </a>
+
           <button
             type="button"
             onClick={() => {
@@ -174,7 +189,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
             aria-label={soundOn ? 'Mute sound' : 'Enable sound'}
             aria-pressed={soundOn}
             title={soundOn ? 'Tactile WebAudio sound ON (click to mute)' : 'Sound is muted (click to enable)'}
-            className="grid h-11 w-11 place-items-center rounded-lg text-[#a1a1aa] transition-colors hover:bg-white/[0.06] hover:text-[#f2efe9] lg:h-9 lg:w-9"
+            className="grid h-11 w-11 place-items-center rounded-lg text-[#b4b4bc] transition-colors hover:bg-white/[0.06] hover:text-[#f2efe9] lg:h-9 lg:w-9"
           >
             {soundOn ? (
               <Volume2 className="h-4 w-4 text-[#d9a441]" />
@@ -195,7 +210,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
               rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
               aria-label={label}
               onClick={() => playTactileClick('click')}
-              className="hidden h-9 w-9 place-items-center rounded-lg text-[#a1a1aa] transition-colors hover:bg-white/[0.06] hover:text-[#f2efe9] lg:grid"
+              className="hidden h-9 w-9 place-items-center rounded-lg text-[#b4b4bc] transition-colors hover:bg-white/[0.06] hover:text-[#f2efe9] lg:grid"
             >
               <Icon className="h-4 w-4" />
             </a>
@@ -248,7 +263,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
                     className={`flex min-h-[46px] w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left font-sans-tight text-base font-medium transition-colors ${
                       isActive
                         ? 'bg-white/[0.08] text-[#f2efe9]'
-                        : 'text-[#a1a1aa] hover:bg-white/[0.04] hover:text-[#f2efe9]'
+                        : 'text-[#b4b4bc] hover:bg-white/[0.04] hover:text-[#f2efe9]'
                     }`}
                   >
                     <span>{l.label}</span>
@@ -258,8 +273,9 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
               })}
             </div>
 
-            <div className="mt-3 flex items-center gap-4 border-t border-white/[0.08] pt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-3">
               {[
+                { href: s.resume, Icon: ArrowDownToLine, label: 'Résumé' },
                 { href: s.github, Icon: GithubIcon, label: 'GitHub' },
                 { href: s.linkedin, Icon: LinkedinIcon, label: 'LinkedIn' },
                 { href: `mailto:${s.email}`, Icon: Mail, label: 'Email' },
@@ -274,7 +290,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
                     playTactileClick('click');
                     setMobileMenuOpen(false);
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-2 px-2 py-2 font-sans-tight text-xs font-medium text-[#a1a1aa] hover:text-[#f2efe9]"
+                  className="inline-flex min-h-[44px] items-center gap-2 px-2 py-2 font-sans-tight text-xs font-medium text-[#b4b4bc] hover:text-[#f2efe9]"
                 >
                   <Icon className="h-4 w-4" />
                   <span>{label}</span>

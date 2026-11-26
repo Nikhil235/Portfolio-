@@ -1,7 +1,8 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowDownToLine, ArrowUpRight } from 'lucide-react';
+import { HERO_DATA } from '../data/portfolioData';
 import { playTactileClick } from '../hooks/useSound';
 import { EASE_IN_OUT, EASE_OUT } from './EditorialMotion';
 
@@ -26,7 +27,7 @@ export default function HeroSection({
           transition={reduce ? { duration: 0 } : { duration: 0.45, ease: EASE_OUT }}
         >
           {/* Quiet availability status row without bordered pill */}
-          <div className="mb-6 flex items-center gap-2.5 text-sm text-[#a1a1aa]">
+          <div className="mb-6 flex items-center gap-2.5 text-sm text-[#b4b4bc]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
             <span>Bangalore, India · Open to frontend &amp; design engineering roles</span>
           </div>
@@ -53,7 +54,7 @@ export default function HeroSection({
             </motion.span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-[17px] leading-[1.6] text-[#a1a1aa]">
+          <p className="mt-6 max-w-2xl text-[17px] leading-[1.6] text-[#b4b4bc]">
             I design interfaces and write the frontend code myself. Five live web apps shipped across
             fintech, design QA, hospitality, climate modeling, and B2B SaaS.
           </p>
@@ -80,8 +81,19 @@ export default function HeroSection({
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-2.5 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:border-white/35 sm:w-auto"
             >
               <span>Get in touch</span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#a1a1aa]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#b4b4bc]" />
             </button>
+
+            <a
+              href={HERO_DATA.socials.resume}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => playTactileClick('click')}
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 font-sans-tight text-sm font-medium text-[#b4b4bc] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#f2efe9] hover:decoration-[#d9a441] sm:w-auto"
+            >
+              <span>Résumé</span>
+              <ArrowDownToLine className="h-4 w-4 shrink-0" />
+            </a>
           </div>
         </motion.div>
       </div>

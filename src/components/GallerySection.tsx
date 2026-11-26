@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react';
 import { GALLERY_ITEMS, HERO_DATA, type GalleryItem } from '../data/portfolioData';
 import SafeImage from './SafeImage';
 import { playTactileClick } from '../hooks/useSound';
@@ -12,11 +12,10 @@ import {
   EASE_OUT,
   EyebrowReveal,
   MaskedRevealLine,
+  ScrollTextReveal,
   SectionDivider,
   SubtitleReveal,
 } from './EditorialMotion';
-
-const CATEGORIES = ['All', 'Traditional Art', 'Design System', 'Methodology'] as const;
 
 function SketchPolaroidCard({
   item,
@@ -99,22 +98,14 @@ function SketchPolaroidCard({
 }
 
 export default function GallerySection() {
-  const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>('All');
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogTitleId = useId();
   const reduceMotion = Boolean(useReducedMotion());
 
-  const filteredItems =
-    selectedCategory === 'All'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
-
-  const sketchItems = filteredItems.filter((item) => item.category === 'Traditional Art');
-  const systemItems = filteredItems.filter((item) => item.category !== 'Traditional Art');
-
-  const activeIndex = activeItemId ? filteredItems.findIndex((item) => item.id === activeItemId) : -1;
-  const activeItem = activeIndex >= 0 ? filteredItems[activeIndex] : null;
+  const sketchItems = GALLERY_ITEMS;
+  const activeIndex = activeItemId ? sketchItems.findIndex((item) => item.id === activeItemId) : -1;
+  const activeItem = activeIndex >= 0 ? sketchItems[activeIndex] : null;
 
   const findBySlot = (slot: NonNullable<GalleryItem['pinboardSlot']>) =>
     sketchItems.find((item) => item.pinboardSlot === slot);
@@ -129,17 +120,17 @@ export default function GallerySection() {
   const rightWide = findBySlot('right-wide');
 
   const handlePrev = () => {
-    if (filteredItems.length <= 1 || activeIndex < 0) return;
+    if (sketchItems.length <= 1 || activeIndex < 0) return;
     playTactileClick('click');
-    const prevIdx = (activeIndex - 1 + filteredItems.length) % filteredItems.length;
-    setActiveItemId(filteredItems[prevIdx].id);
+    const prevIdx = (activeIndex - 1 + sketchItems.length) % sketchItems.length;
+    setActiveItemId(sketchItems[prevIdx].id);
   };
 
   const handleNext = () => {
-    if (filteredItems.length <= 1 || activeIndex < 0) return;
+    if (sketchItems.length <= 1 || activeIndex < 0) return;
     playTactileClick('click');
-    const nextIdx = (activeIndex + 1) % filteredItems.length;
-    setActiveItemId(filteredItems[nextIdx].id);
+    const nextIdx = (activeIndex + 1) % sketchItems.length;
+    setActiveItemId(sketchItems[nextIdx].id);
   };
 
   useEffect(() => {
@@ -187,8 +178,8 @@ export default function GallerySection() {
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
         <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 lg:flex-row lg:items-end">
           <div>
-            <EyebrowReveal className="font-mono-tech mb-2.5 block text-xs font-medium tracking-[0.18em] text-[#d9a441]">
-              ~/SKETCHBOOK
+            <EyebrowReveal className="font-mono-tech mb-2.5 block text-xs uppercase tracking-[0.14em] text-[#94949e]">
+              04 · Sketchbook
             </EyebrowReveal>
             <h2 className="font-sans-tight relative inline-block text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-[#f2efe9]">
               <MaskedRevealLine delay={0.05}>Off the clock</MaskedRevealLine>
@@ -210,56 +201,18 @@ export default function GallerySection() {
                 />
               </svg>
             </h2>
-            <SubtitleReveal className="mt-3.5 max-w-xl text-[16px] leading-relaxed text-[#a1a1aa]">
+            <SubtitleReveal className="mt-3.5 max-w-xl text-[16px] leading-relaxed text-[#b4b4bc]">
               Pen, graphite and the occasional watercolour. Where I practice seeing before I practice building.
             </SubtitleReveal>
           </div>
 
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <div
-              role="tablist"
-              aria-label="Filter sketchbook and architecture studies"
-              className="flex flex-wrap items-center gap-1 border-b border-white/[0.08]"
-            >
-              {CATEGORIES.map((cat) => {
-                const isSelected = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      playTactileClick('click');
-                      setSelectedCategory(cat);
-                    }}
-                    className={`relative min-h-[44px] min-w-[44px] px-3 py-2 font-sans-tight text-xs font-medium transition-colors lg:min-h-[38px] ${
-                      isSelected ? 'text-[#f2efe9]' : 'text-[#a1a1aa] hover:text-[#f2efe9]'
-                    }`}
-                  >
-                    <span>{cat}</span>
-                    {isSelected && (
-                      <motion.span
-                        layoutId="sketchbook-segment"
-                        transition={
-                          reduceMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 420, damping: 32 }
-                        }
-                        className="absolute inset-x-2 -bottom-px h-0.5 bg-[#d9a441]"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
+          <div className="flex items-center">
             <a
               href={HERO_DATA.socials.instagram}
               target="_blank"
               rel="noreferrer"
               onClick={() => playTactileClick('thock')}
-              className="inline-flex min-h-[44px] items-center gap-1 px-2 py-2 font-sans-tight text-xs font-medium text-[#a1a1aa] transition-colors hover:text-[#d9a441] lg:min-h-[38px]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-2 font-sans-tight text-xs font-medium text-[#f2efe9] transition-colors hover:border-[#d9a441] hover:text-[#d9a441] lg:min-h-[38px]"
             >
               <span>View full archive</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -342,64 +295,6 @@ export default function GallerySection() {
           </div>
         )}
 
-        {/* System Architecture & Methodology Studies */}
-        {systemItems.length > 0 && (
-          <div className={sketchItems.length > 0 ? 'mt-16 border-t border-white/[0.08] pt-12' : ''}>
-            {selectedCategory === 'All' && (
-              <span className="font-mono-tech mb-6 block text-xs text-[#71717a]">
-                System architecture &amp; notes
-              </span>
-            )}
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {systemItems.map((g) => (
-                <article
-                  key={g.id}
-                  onClick={() => {
-                    playTactileClick('thock');
-                    setActiveItemId(g.id);
-                  }}
-                  className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#131316] transition-colors hover:border-white/20"
-                >
-                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#0b0b0c]">
-                    <SafeImage
-                      src={g.image}
-                      alt={g.title}
-                      accent={g.accent}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                    <div>
-                      <div className="mb-2 font-mono-tech text-xs text-[#71717a]">
-                        {g.category} · {g.date}
-                      </div>
-                      <h3 className="font-sans-tight text-xl font-semibold leading-snug text-[#f2efe9]">
-                        {g.title}
-                      </h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-[#a1a1aa]">{g.subtitle}</p>
-                    </div>
-                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs">
-                      <span className="font-mono-tech text-[#71717a]">{g.issuerOrEvent}</span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          playTactileClick('thock');
-                          setActiveItemId(g.id);
-                        }}
-                        className="inline-flex min-h-[44px] items-center gap-1 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors group-hover:text-[#d9a441]"
-                      >
-                        <span>Inspect study</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Native Top-Layer Lightbox Modal Dialog */}
@@ -408,7 +303,7 @@ export default function GallerySection() {
         aria-labelledby={activeItem ? dialogTitleId : undefined}
         onClose={() => setActiveItemId(null)}
         onKeyDown={(e) => {
-          if (filteredItems.length <= 1) return;
+          if (sketchItems.length <= 1) return;
           if (e.key === 'ArrowLeft') {
             e.preventDefault();
             handlePrev();
@@ -461,16 +356,16 @@ export default function GallerySection() {
               </div>
               <p className="mt-4 text-[15px] leading-relaxed text-[#d4d4d8]">{activeItem.subtitle}</p>
             </BlurDissolvePanel>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 font-mono-tech text-xs text-[#71717a]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 font-mono-tech text-xs text-[#94949e]">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span>{activeItem.issuerOrEvent}</span>
                 {activeItem.credentialId && <span>{activeItem.credentialId}</span>}
               </div>
 
-              {filteredItems.length > 1 && (
+              {sketchItems.length > 1 && (
                 <div className="flex items-center gap-2">
-                  <span className="tabular-nums text-[#a1a1aa]">
-                    {String(activeIndex + 1).padStart(2, '0')} / {String(filteredItems.length).padStart(2, '0')}
+                  <span className="tabular-nums text-[#b4b4bc]">
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(sketchItems.length).padStart(2, '0')}
                   </span>
                   <button
                     type="button"
@@ -528,10 +423,14 @@ export function Footer() {
     >
       <SectionDivider />
       <div className="mx-auto w-full max-w-[1200px]">
-        <EyebrowReveal as="div" className="flex flex-wrap items-center gap-2.5 text-sm text-[#a1a1aa]">
+        <EyebrowReveal className="font-mono-tech mb-3 block text-xs uppercase tracking-[0.14em] text-[#94949e]">
+          05 · Contact
+        </EyebrowReveal>
+
+        <div className="flex flex-wrap items-center gap-2.5 text-sm text-[#b4b4bc]">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
           <span>Open to Frontend &amp; Design Engineering roles</span>
-        </EyebrowReveal>
+        </div>
 
         <h2 className="font-sans-tight mt-4 max-w-3xl text-[clamp(2.15rem,5vw,4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#f2efe9]">
           <MaskedRevealLine delay={0.05}>
@@ -539,16 +438,16 @@ export function Footer() {
           </MaskedRevealLine>
         </h2>
 
-        <SubtitleReveal className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#a1a1aa]">
+        <SubtitleReveal className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#b4b4bc]">
           Have a design system to scale, a React interface to build, or a role open on your team? Copy my email
           address or open your mail client below.
         </SubtitleReveal>
 
         {/* Visible Email Address + Matched-Size Button Pair */}
-        <div className="mt-8 w-full max-w-3xl">
+        <ScrollTextReveal delay={0.12} className="mt-8 w-full max-w-3xl">
           <div className="flex flex-col gap-4 rounded-xl border border-white/[0.08] bg-[#131316] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <Mail className="h-5 w-5 shrink-0 text-[#71717a]" />
+              <Mail className="h-5 w-5 shrink-0 text-[#94949e]" />
               <span className="font-mono-tech select-all break-all text-sm font-medium text-[#f2efe9] sm:break-normal md:text-base">
                 {email}
               </span>
@@ -584,23 +483,34 @@ export function Footer() {
                 className="inline-flex min-h-[48px] w-full shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border border-white/15 px-5 py-2.5 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:border-white/35 sm:w-auto sm:flex-1 lg:flex-none"
               >
                 <span>Open in Mail App</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#a1a1aa]" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#b4b4bc]" />
               </a>
             </div>
           </div>
-          <p className="mt-3 font-mono-tech text-xs text-[#71717a]">
+          <p className="mt-3 font-mono-tech text-xs text-[#94949e]">
             Typically replies within 24 hours · Open to full-time &amp; product engineering collaborations.
           </p>
-        </div>
+        </ScrollTextReveal>
 
         {/* Bottom Bar with Plain Text Links */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 font-mono-tech text-xs text-[#71717a] md:mt-16 md:flex-row md:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 font-mono-tech text-xs text-[#94949e] md:mt-16 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <span className="text-[#a1a1aa]">© 2026 {HERO_DATA.name}</span>
+            <span className="text-[#b4b4bc]">© 2026 {HERO_DATA.name}</span>
             <span>{HERO_DATA.locationTag}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={s.resume}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => playTactileClick('click')}
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-sans-tight text-xs font-medium text-[#b4b4bc] transition-colors hover:text-[#d9a441] lg:min-h-0"
+            >
+              <ArrowDownToLine className="h-4 w-4 shrink-0" />
+              <span>Résumé</span>
+            </a>
+
             {[
               { href: s.github, Icon: GithubIcon, label: 'GitHub' },
               { href: s.linkedin, Icon: LinkedinIcon, label: 'LinkedIn' },
@@ -612,7 +522,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playTactileClick('click')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-sans-tight text-xs font-medium text-[#a1a1aa] transition-colors hover:text-[#f2efe9] lg:min-h-0"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-sans-tight text-xs font-medium text-[#b4b4bc] transition-colors hover:text-[#f2efe9] lg:min-h-0"
               >
                 <Icon className="h-4 w-4 shrink-0" />
                 <span>{label}</span>

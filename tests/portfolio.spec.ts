@@ -11,11 +11,14 @@ test.describe('Interactive Dark Portfolio', () => {
 
     await expect(page.locator('main')).toBeVisible({ timeout: 10000 });
 
-    // Navbar should render all section-matched links
+    // Navbar should render all section-matched links, accessible resume link, and aria-hidden clock
     await expect(page.locator('header')).toBeVisible();
     for (const label of ['Work', 'About', 'Experience', 'Sketchbook', 'Contact']) {
       await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
     }
+    await expect(page.locator('header a[href="/resume.pdf"]')).toBeVisible();
+    await expect(page.locator('header span[aria-hidden="true"]', { hasText: 'BLR ·' })).toBeAttached();
+    await expect(page.locator('section#home a[href="/resume.pdf"]')).toBeVisible();
   });
 
   test('skips preloader when reduced motion is preferred', async ({ page }) => {
@@ -86,7 +89,7 @@ test.describe('Interactive Dark Portfolio', () => {
     await expect(gallerySection).toBeVisible();
     await gallerySection.scrollIntoViewIfNeeded();
 
-    await expect(gallerySection.getByText('~/SKETCHBOOK')).toBeVisible();
+    await expect(gallerySection.getByText('04 · Sketchbook')).toBeVisible();
     await expect(gallerySection.getByRole('heading', { name: 'Off the clock' })).toBeVisible();
 
     const sketchTitles = [
@@ -160,8 +163,11 @@ test.describe('Interactive Dark Portfolio', () => {
       await expect(fieldNotes.locator(`a[href="${url}"]`).first()).toBeVisible();
     }
 
-    // Select Solara Fields via its Inspect Spec button and verify native Case Study Sheet opens
-    await fieldNotes.getByRole('button', { name: /Inspect spec for Solara Fields/i }).click();
+    // Confirm Arbor CRM leads Selected Work
+    await expect(fieldNotes.locator('article h3').first()).toContainText('Arbor CRM');
+
+    // Select Solara Fields via its Read case study button and verify native Case Study Sheet opens
+    await fieldNotes.getByRole('button', { name: /Read case study for Solara Fields/i }).click();
     const dialog = fieldNotes.locator('dialog');
     await expect(dialog).toBeVisible();
     await expect(
@@ -172,9 +178,9 @@ test.describe('Interactive Dark Portfolio', () => {
     const launchLink = dialog.getByRole('link', { name: 'Launch Live Project' });
     await expect(launchLink).toHaveAttribute('href', 'https://solara-fields.vercel.app/');
 
-    // ArrowRight advances to Arbor CRM and Escape closes
+    // ArrowRight advances to Oli Coffee and Escape closes
     await page.keyboard.press('ArrowRight');
-    await expect(dialog.getByRole('heading', { name: /Arbor CRM/i })).toBeVisible();
+    await expect(dialog.getByRole('heading', { name: /Oli Coffee/i })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
 
