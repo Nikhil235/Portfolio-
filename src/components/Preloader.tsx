@@ -112,17 +112,17 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-label="Intro loading progress"
-          className="h-0.5 w-40 overflow-hidden rounded-full bg-white/10"
+          className="h-0.5 w-40 overflow-hidden bg-white/10"
         >
           <div
-            className="h-full bg-[#d9a441] transition-[width] duration-75"
+            className="h-full bg-[#ff4d1a] transition-[width] duration-75"
             style={{ width: `${progress}%` }}
           />
         </div>
         <button
           type="button"
           onClick={handleSkip}
-          className="mt-1 inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/15 bg-[#131316] px-5 py-2 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:border-white/40"
+          className="mt-1 inline-flex min-h-[44px] items-center justify-center border border-white/20 bg-[#121215] px-5 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.14em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
         >
           Skip Intro
         </button>

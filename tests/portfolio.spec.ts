@@ -11,13 +11,12 @@ test.describe('Interactive Dark Portfolio', () => {
 
     await expect(page.locator('main')).toBeVisible({ timeout: 10000 });
 
-    // Navbar should render all section-matched links, accessible resume link, and aria-hidden clock
+    // Navbar should render all section-matched links and accessible resume links
     await expect(page.locator('header')).toBeVisible();
     for (const label of ['Work', 'About', 'Experience', 'Sketchbook', 'Contact']) {
       await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
     }
     await expect(page.locator('header a[href="/resume.pdf"]')).toBeVisible();
-    await expect(page.locator('header span[aria-hidden="true"]', { hasText: 'BLR ·' })).toBeAttached();
     await expect(page.locator('section#home a[href="/resume.pdf"]')).toBeVisible();
   });
 
@@ -45,7 +44,7 @@ test.describe('Interactive Dark Portfolio', () => {
     await aboutBtn.click();
 
     // Verify visible contact email and copy button
-    await expect(page.getByText('nikhilarjun.design@gmail.com')).toBeVisible();
+    await expect(page.getByText('nikhilarjun.design@gmail.com').first()).toBeVisible();
     const copyBtn = page.getByRole('button', { name: /copy email/i });
     await expect(copyBtn).toBeVisible();
   });
@@ -163,8 +162,13 @@ test.describe('Interactive Dark Portfolio', () => {
       await expect(fieldNotes.locator(`a[href="${url}"]`).first()).toBeVisible();
     }
 
-    // Confirm Arbor CRM leads Selected Work
+    // Confirm Arbor CRM leads Selected Work and filter tabs work
     await expect(fieldNotes.locator('article h3').first()).toContainText('Arbor CRM');
+
+    await fieldNotes.getByRole('tab', { name: /SaaS & Tools/i }).click();
+    await expect(fieldNotes.locator('article')).toHaveCount(3);
+    await fieldNotes.getByRole('tab', { name: /^All/i }).click();
+    await expect(fieldNotes.locator('article')).toHaveCount(6);
 
     // Select Solara Fields via its Read case study button and verify native Case Study Sheet opens
     await fieldNotes.getByRole('button', { name: /Read case study for Solara Fields/i }).click();

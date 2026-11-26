@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import { GALLERY_ITEMS, HERO_DATA, type GalleryItem } from '../data/portfolioData';
 import SafeImage from './SafeImage';
 import { playTactileClick } from '../hooks/useSound';
@@ -61,7 +61,7 @@ function SketchPolaroidCard({
         }}
         onMouseEnter={() => playTactileClick('click')}
         aria-label={`Inspect ${item.title} (${item.mediumLabel ?? item.category})`}
-        className={`polaroid-trigger polaroid-paper group relative block w-full cursor-pointer rounded-[3px] p-2.5 pb-3.5 text-left transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d9a441] sm:p-3 sm:pb-4 ${
+        className={`polaroid-trigger polaroid-paper group relative block w-full cursor-pointer rounded-[3px] p-2.5 pb-3.5 text-left transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff4d1a] sm:p-3 sm:pb-4 ${
           !reduceMotion && item.tiltClass ? item.tiltClass : ''
         } lg:hover:rotate-0 lg:hover:-translate-y-1.5 lg:focus-visible:rotate-0 lg:focus-visible:-translate-y-1.5 motion-reduce:rotate-0 motion-reduce:hover:translate-y-0`}
       >
@@ -173,15 +173,16 @@ export default function GallerySection() {
   }, []);
 
   return (
-    <section id="gallery" className="relative scroll-mt-24 py-16 md:py-24">
+    <section id="gallery" className="relative scroll-mt-28 py-16 md:py-24">
       <SectionDivider />
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
         <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 lg:flex-row lg:items-end">
           <div>
-            <EyebrowReveal className="font-mono-tech mb-2.5 block text-xs uppercase tracking-[0.14em] text-[#94949e]">
-              04 · Sketchbook
+            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#94949e]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
+              <span>04 · Sketchbook</span>
             </EyebrowReveal>
-            <h2 className="font-sans-tight relative inline-block text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-[#f2efe9]">
+            <h2 className="font-display relative inline-block text-[clamp(2.25rem,5vw,3.75rem)] font-semibold uppercase leading-[0.94] tracking-[-0.025em] text-[#f2efe9]">
               <MaskedRevealLine delay={0.05}>Off the clock</MaskedRevealLine>
               <svg
                 viewBox="0 0 280 14"
@@ -191,9 +192,9 @@ export default function GallerySection() {
               >
                 <motion.path
                   d="M2 10C72 3.5 196 2 278 7.5"
-                  stroke="#d9a441"
+                  stroke="#ff4d1a"
                   strokeWidth="3"
-                  strokeLinecap="round"
+                  strokeLinecap="square"
                   initial={reduceMotion ? false : { pathLength: 0 }}
                   whileInView={{ pathLength: 1 }}
                   viewport={{ once: true, amount: 0.15 }}
@@ -212,7 +213,7 @@ export default function GallerySection() {
               target="_blank"
               rel="noreferrer"
               onClick={() => playTactileClick('thock')}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-2 font-sans-tight text-xs font-medium text-[#f2efe9] transition-colors hover:border-[#d9a441] hover:text-[#d9a441] lg:min-h-[38px]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 border border-white/20 px-4 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a] lg:min-h-[38px]"
             >
               <span>View full archive</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -294,10 +295,9 @@ export default function GallerySection() {
             )}
           </div>
         )}
-
       </div>
 
-      {/* Native Top-Layer Lightbox Modal Dialog */}
+      {/* Sharp Native Top-Layer Lightbox Modal Dialog */}
       <dialog
         ref={dialogRef}
         aria-labelledby={activeItem ? dialogTitleId : undefined}
@@ -313,21 +313,21 @@ export default function GallerySection() {
           }
         }}
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="liquid-glass m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto overscroll-contain rounded-2xl p-5 text-[#f2efe9] sm:max-h-[90dvh] sm:p-6 md:p-8"
+        className="liquid-glass m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto overscroll-contain border border-white/15 p-5 text-[#f2efe9] sm:max-h-[90dvh] sm:p-6 md:p-8"
       >
         {activeItem && (
           <>
-            <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20" />
+            <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 bg-white/20" />
 
             <div className="mb-4 flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <BlurDissolvePanel panelKey={activeItem.id} className="min-w-0">
-                  <span className="font-mono-tech text-xs text-[#d9a441]">
+                  <span className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[#ff4d1a]">
                     {activeItem.mediumLabel ?? activeItem.category} · {activeItem.date}
                   </span>
                   <h3
                     id={dialogTitleId}
-                    className="font-sans-tight mt-1 text-xl font-semibold text-[#f2efe9] sm:text-2xl md:text-3xl"
+                    className="font-display mt-1.5 text-xl font-semibold uppercase tracking-[-0.02em] text-[#f2efe9] sm:text-2xl md:text-3xl"
                   >
                     {activeItem.title}
                   </h3>
@@ -338,13 +338,13 @@ export default function GallerySection() {
                 autoFocus
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close Preview"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-[#131316] text-[#f2efe9] hover:border-white/40"
+                className="grid h-11 w-11 shrink-0 place-items-center border border-white/20 bg-[#121215] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <BlurDissolvePanel panelKey={activeItem.id}>
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0c]">
+              <div className="overflow-hidden border border-white/15 bg-[#0b0b0c]">
                 <SafeImage
                   src={activeItem.image}
                   alt={activeItem.title}
@@ -356,7 +356,7 @@ export default function GallerySection() {
               </div>
               <p className="mt-4 text-[15px] leading-relaxed text-[#d4d4d8]">{activeItem.subtitle}</p>
             </BlurDissolvePanel>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 font-mono-tech text-xs text-[#94949e]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.10] pt-4 font-mono-tech text-xs text-[#94949e]">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span>{activeItem.issuerOrEvent}</span>
                 {activeItem.credentialId && <span>{activeItem.credentialId}</span>}
@@ -371,7 +371,7 @@ export default function GallerySection() {
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous study"
-                    className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#131316] text-[#f2efe9] transition-colors hover:border-[#d9a441] hover:text-[#d9a441]"
+                    className="grid h-11 w-11 place-items-center border border-white/20 bg-[#121215] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -379,7 +379,7 @@ export default function GallerySection() {
                     type="button"
                     onClick={handleNext}
                     aria-label="Next study"
-                    className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-[#131316] text-[#f2efe9] transition-colors hover:border-[#d9a441] hover:text-[#d9a441]"
+                    className="grid h-11 w-11 place-items-center border border-white/20 bg-[#121215] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
@@ -419,49 +419,55 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative scroll-mt-24 bg-[#0b0b0c] px-4 pb-12 pt-16 md:px-8 md:pt-24"
+      className="relative scroll-mt-28 overflow-hidden bg-[#0b0b0c] px-4 pt-16 md:px-8 md:pt-24"
     >
       <SectionDivider />
       <div className="mx-auto w-full max-w-[1200px]">
-        <EyebrowReveal className="font-mono-tech mb-3 block text-xs uppercase tracking-[0.14em] text-[#94949e]">
-          05 · Contact
-        </EyebrowReveal>
+        {/* Top Split Contact Band (Team Apex Drop-Alert Style) */}
+        <div className="grid grid-cols-1 gap-10 border-b border-white/[0.10] pb-14 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#94949e]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
+              <span>05 · Contact</span>
+            </EyebrowReveal>
 
-        <div className="flex flex-wrap items-center gap-2.5 text-sm text-[#b4b4bc]">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-          <span>Open to Frontend &amp; Design Engineering roles</span>
-        </div>
-
-        <h2 className="font-sans-tight mt-4 max-w-3xl text-[clamp(2.15rem,5vw,4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#f2efe9]">
-          <MaskedRevealLine delay={0.05}>
-            Let&apos;s build something <span className="text-[#a1a1aa]">together.</span>
-          </MaskedRevealLine>
-        </h2>
-
-        <SubtitleReveal className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#b4b4bc]">
-          Have a design system to scale, a React interface to build, or a role open on your team? Copy my email
-          address or open your mail client below.
-        </SubtitleReveal>
-
-        {/* Visible Email Address + Matched-Size Button Pair */}
-        <ScrollTextReveal delay={0.12} className="mt-8 w-full max-w-3xl">
-          <div className="flex flex-col gap-4 rounded-xl border border-white/[0.08] bg-[#131316] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-              <Mail className="h-5 w-5 shrink-0 text-[#94949e]" />
-              <span className="font-mono-tech select-all break-all text-sm font-medium text-[#f2efe9] sm:break-normal md:text-base">
-                {email}
-              </span>
+            <div className="mb-4 flex flex-wrap items-center gap-2.5 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#b4b4bc]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-emerald-400" />
+              <span>Open to Frontend &amp; Design Engineering roles</span>
             </div>
 
-            <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row sm:items-center">
+            <h2 className="font-display max-w-xl text-[clamp(2.25rem,5vw,4rem)] font-semibold uppercase leading-[0.94] tracking-[-0.025em] text-[#f2efe9]">
+              <MaskedRevealLine delay={0.05}>
+                Let&apos;s build something together
+                <span
+                  aria-hidden="true"
+                  className="ml-1.5 inline-block h-[0.17em] w-[0.17em] bg-[#ff4d1a] align-baseline"
+                />
+              </MaskedRevealLine>
+            </h2>
+
+            <SubtitleReveal className="mt-4 max-w-lg text-[16px] leading-relaxed text-[#b4b4bc]">
+              Have a design system to scale, a React interface to build, or a role open on your team? Copy my email
+              address or open your mail client directly.
+            </SubtitleReveal>
+          </div>
+
+          <ScrollTextReveal delay={0.12} className="lg:col-span-6">
+            <div className="flex flex-col border border-white/20 bg-[#121215] sm:flex-row sm:items-stretch">
+              <div className="flex min-w-0 flex-1 items-center px-4 py-3.5 sm:px-5">
+                <span className="font-mono-tech select-all break-all text-sm font-medium text-[#f2efe9] sm:break-normal md:text-base">
+                  {email}
+                </span>
+              </div>
+
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 aria-live="polite"
-                className={`inline-flex min-h-[48px] w-full shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-sans-tight text-sm font-semibold transition-colors sm:w-auto sm:flex-1 lg:flex-none ${
+                className={`inline-flex min-h-[50px] shrink-0 whitespace-nowrap items-center justify-center gap-2 px-6 py-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                   copied
                     ? 'bg-emerald-400 text-[#0b0b0c]'
-                    : 'bg-[#f2efe9] text-[#0b0b0c] hover:bg-white'
+                    : 'bg-[#ff4d1a] text-[#0b0b0c] hover:bg-[#f2efe9]'
                 }`}
               >
                 {copied ? (
@@ -476,60 +482,123 @@ export function Footer() {
                   </>
                 )}
               </button>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <p className="font-mono-tech text-xs text-[#94949e]">
+                Typically replies within 24 hours · Full-time &amp; contract engineering.
+              </p>
 
               <a
                 href={`mailto:${email}`}
                 onClick={() => playTactileClick('click')}
-                className="inline-flex min-h-[48px] w-full shrink-0 whitespace-nowrap items-center justify-center gap-1.5 rounded-lg border border-white/15 px-5 py-2.5 font-sans-tight text-sm font-medium text-[#f2efe9] transition-colors hover:border-white/35 sm:w-auto sm:flex-1 lg:flex-none"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#ff4d1a] hover:decoration-[#ff4d1a]"
               >
                 <span>Open in Mail App</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#b4b4bc]" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </a>
             </div>
-          </div>
-          <p className="mt-3 font-mono-tech text-xs text-[#94949e]">
-            Typically replies within 24 hours · Open to full-time &amp; product engineering collaborations.
-          </p>
-        </ScrollTextReveal>
+          </ScrollTextReveal>
+        </div>
 
-        {/* Bottom Bar with Plain Text Links */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 font-mono-tech text-xs text-[#94949e] md:mt-16 md:flex-row md:items-center">
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <span className="text-[#b4b4bc]">© 2026 {HERO_DATA.name}</span>
-            <span>{HERO_DATA.locationTag}</span>
+        {/* Middle 3-Column Architectural Footer */}
+        <div className="grid grid-cols-1 gap-10 border-b border-white/[0.10] py-12 sm:grid-cols-3">
+          <div>
+            <div className="inline-flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-[-0.02em] text-[#f2efe9]">
+              <span aria-hidden="true" className="h-2 w-2 bg-[#ff4d1a]" />
+              <span>{HERO_DATA.name}</span>
+            </div>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#b4b4bc]">
+              Design engineer bridging Figma token systems and production React interfaces from Bangalore, India.
+            </p>
+            <div className="mt-5 flex items-center gap-2">
+              {[
+                { href: s.github, Icon: GithubIcon, label: 'GitHub' },
+                { href: s.linkedin, Icon: LinkedinIcon, label: 'LinkedIn' },
+                { href: s.instagram, Icon: InstagramIcon, label: 'Instagram' },
+              ].map(({ href, Icon, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  onClick={() => playTactileClick('click')}
+                  className="grid h-11 w-11 place-items-center border border-white/15 bg-[#121215] text-[#b4b4bc] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <a
-              href={s.resume}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => playTactileClick('click')}
-              className="inline-flex min-h-[44px] items-center gap-1.5 font-sans-tight text-xs font-medium text-[#b4b4bc] transition-colors hover:text-[#d9a441] lg:min-h-0"
-            >
-              <ArrowDownToLine className="h-4 w-4 shrink-0" />
-              <span>Résumé</span>
-            </a>
-
-            {[
-              { href: s.github, Icon: GithubIcon, label: 'GitHub' },
-              { href: s.linkedin, Icon: LinkedinIcon, label: 'LinkedIn' },
-              { href: s.instagram, Icon: InstagramIcon, label: 'Instagram' },
-            ].map(({ href, Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => playTactileClick('click')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-sans-tight text-xs font-medium text-[#b4b4bc] transition-colors hover:text-[#f2efe9] lg:min-h-0"
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{label}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-70" />
-              </a>
-            ))}
+          <div>
+            <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff4d1a]">
+              Sections
+            </span>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { label: 'Selected Work', href: '#field-notes' },
+                { label: 'About & Craft', href: '#about' },
+                { label: 'Experience Ledger', href: '#work' },
+                { label: 'Off the Clock Sketchbook', href: '#gallery' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="inline-flex min-h-[36px] items-center text-[#b4b4bc] transition-colors hover:text-[#f2efe9]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <div>
+            <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff4d1a]">
+              Direct
+            </span>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <a
+                  href={s.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => playTactileClick('click')}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-[#f2efe9] transition-colors hover:text-[#ff4d1a]"
+                >
+                  <span>Résumé PDF</span>
+                  <ArrowDownToLine className="h-3.5 w-3.5 shrink-0" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${email}`}
+                  className="inline-flex min-h-[36px] items-center text-[#b4b4bc] transition-colors hover:text-[#f2efe9]"
+                >
+                  {email}
+                </a>
+              </li>
+              <li className="font-mono-tech pt-1 text-xs text-[#94949e]">{HERO_DATA.locationTag}</li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Copyright + Legal Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 py-6 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+          <span>© 2026 {HERO_DATA.name}</span>
+          <span>Figma to Production React</span>
+        </div>
+      </div>
+
+      {/* Monumental Outlined Bottom Watermark (matching teamapex.gg) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none overflow-hidden pt-2 text-center"
+      >
+        <div className="font-display apex-watermark-outline whitespace-nowrap text-[clamp(3.1rem,13vw,11.2rem)] font-bold uppercase leading-[0.82] tracking-[-0.03em]">
+          {HERO_DATA.name}
         </div>
       </div>
     </footer>

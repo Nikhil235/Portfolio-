@@ -17,9 +17,9 @@
   <!-- Top Header Strip -->
   <rect x="0" y="0" width="1280" height="58" fill="#18181d" />
   <line x1="0" y1="58" x2="1280" y2="58" stroke="rgba(255,255,255,0.09)" />
-  <circle cx="40" cy="29" r="5" fill="#d9a441" />
+  <circle cx="40" cy="29" r="5" fill="#ff4d1a" />
   <text x="58" y="34" fill="#f2efe9" font-size="14" font-weight="600" letter-spacing="1.6" class="mono">THREE-TIER TOKEN ARCHITECTURE</text>
-  <text x="1236" y="34" text-anchor="end" fill="#d9a441" font-size="13" font-weight="600" letter-spacing="1.2" class="mono">FIGMA VARIABLES → REACT 19</text>
+  <text x="1236" y="34" text-anchor="end" fill="#ff4d1a" font-size="13" font-weight="600" letter-spacing="1.2" class="mono">FIGMA VARIABLES → REACT 19</text>
 
   <!-- Center Vertical Divider -->
   <line x1="560" y1="58" x2="560" y2="654" stroke="rgba(255,255,255,0.08)" />
@@ -40,13 +40,13 @@
 
   <!-- 2. Focused -->
   <g transform="translate(44, 212)">
-    <text x="0" y="14" fill="#d9a441" font-size="12" font-weight="600" class="mono">02 · focused</text>
-    <rect x="-3" y="21" width="478" height="58" rx="12" stroke="rgba(217,164,65,0.22)" stroke-width="4" />
-    <rect x="0" y="24" width="472" height="52" rx="10" fill="#1e1e25" stroke="#d9a441" stroke-width="1.8" />
-    <circle cx="24" cy="50" r="7" stroke="#d9a441" stroke-width="1.8" />
-    <line x1="29.5" y1="55.5" x2="34" y2="60" stroke="#d9a441" stroke-width="1.8" stroke-linecap="round" />
+    <text x="0" y="14" fill="#ff4d1a" font-size="12" font-weight="600" class="mono">02 · focused</text>
+    <rect x="-3" y="21" width="478" height="58" rx="12" stroke="rgba(255,77,26,0.22)" stroke-width="4" />
+    <rect x="0" y="24" width="472" height="52" rx="10" fill="#1e1e25" stroke="#ff4d1a" stroke-width="1.8" />
+    <circle cx="24" cy="50" r="7" stroke="#ff4d1a" stroke-width="1.8" />
+    <line x1="29.5" y1="55.5" x2="34" y2="60" stroke="#ff4d1a" stroke-width="1.8" stroke-linecap="round" />
     <text x="46" y="55" fill="#f2efe9" font-size="15" class="sans">semantic.accent</text>
-    <rect x="163" y="39" width="2" height="22" rx="1" fill="#d9a441" />
+    <rect x="163" y="39" width="2" height="22" rx="1" fill="#ff4d1a" />
   </g>
 
   <!-- 3. With Filters -->
@@ -57,8 +57,8 @@
     <line x1="29.5" y1="55.5" x2="34" y2="60" stroke="#b4b4bc" stroke-width="1.8" stroke-linecap="round" />
     <rect x="46" y="35" width="118" height="30" rx="6" fill="#27272f" stroke="rgba(255,255,255,0.14)" />
     <text x="58" y="54" fill="#f2efe9" font-size="12" class="mono">Category: UI</text>
-    <rect x="174" y="35" width="124" height="30" rx="6" fill="rgba(217,164,65,0.14)" stroke="rgba(217,164,65,0.45)" />
-    <text x="186" y="54" fill="#f6d285" font-size="12" class="mono">Status: Ready</text>
+    <rect x="174" y="35" width="124" height="30" rx="6" fill="rgba(255,77,26,0.14)" stroke="rgba(255,77,26,0.45)" />
+    <text x="186" y="54" fill="#ff997a" font-size="12" class="mono">Status: Ready</text>
   </g>
 
   <!-- 4. Error -->
@@ -101,23 +101,23 @@
   <!-- Column Headers -->
   <text x="602" y="138" fill="#e4e4e7" font-size="12" font-weight="600" letter-spacing="1.2" class="mono">01 PRIMITIVES</text>
   <text x="822" y="138" fill="#e4e4e7" font-size="12" font-weight="600" letter-spacing="1.2" class="mono">02 SEMANTIC</text>
-  <text x="1040" y="138" fill="#d9a441" font-size="12" font-weight="600" letter-spacing="1.2" class="mono">03 COMPONENT</text>
+  <text x="1040" y="138" fill="#ff4d1a" font-size="12" font-weight="600" letter-spacing="1.2" class="mono">03 COMPONENT</text>
 
-  <!-- Row 1: #d9a441 -->
-  <path d="M 762 192 C 792 192, 792 192, 822 192" stroke="#d9a441" stroke-width="2" />
-  <path d="M 982 192 C 1011 192, 1011 192, 1040 192" stroke="#d9a441" stroke-width="2" />
+  <!-- Row 1: #ff4d1a -->
+  <path d="M 762 192 C 792 192, 792 192, 822 192" stroke="#ff4d1a" stroke-width="2" />
+  <path d="M 982 192 C 1011 192, 1011 192, 1040 192" stroke="#ff4d1a" stroke-width="2" />
   <rect x="602" y="160" width="160" height="64" rx="10" fill="#1b1b21" stroke="rgba(255,255,255,0.14)" />
-  <rect x="614" y="176" width="24" height="32" rx="5" fill="#d9a441" />
-  <text x="648" y="188" fill="#f2efe9" font-size="12.5" font-weight="600" class="mono">amber.500</text>
-  <text x="648" y="207" fill="#94949e" font-size="11.5" class="mono">#D9A441</text>
+  <rect x="614" y="176" width="24" height="32" rx="5" fill="#ff4d1a" />
+  <text x="648" y="188" fill="#f2efe9" font-size="12.5" font-weight="600" class="mono">signal.500</text>
+  <text x="648" y="207" fill="#94949e" font-size="11.5" class="mono">#FF4D1A</text>
 
-  <rect x="822" y="160" width="160" height="64" rx="10" fill="#1b1b21" stroke="rgba(217,164,65,0.35)" />
-  <text x="836" y="188" fill="#f6d285" font-size="12.5" font-weight="600" class="mono">accent.focus</text>
-  <text x="836" y="207" fill="#94949e" font-size="11.5" class="mono">alias → amber.500</text>
+  <rect x="822" y="160" width="160" height="64" rx="10" fill="#1b1b21" stroke="rgba(255,77,26,0.35)" />
+  <text x="836" y="188" fill="#ff997a" font-size="12.5" font-weight="600" class="mono">accent.focus</text>
+  <text x="836" y="207" fill="#94949e" font-size="11.5" class="mono">alias → signal.500</text>
 
-  <rect x="1040" y="160" width="196" height="64" rx="10" fill="#1b1b21" stroke="#d9a441" stroke-width="1.4" />
+  <rect x="1040" y="160" width="196" height="64" rx="10" fill="#1b1b21" stroke="#ff4d1a" stroke-width="1.4" />
   <text x="1054" y="188" fill="#f2efe9" font-size="12.5" font-weight="600" class="mono">search.border.focus</text>
-  <text x="1054" y="207" fill="#d9a441" font-size="11.5" class="mono">focus ring + caret</text>
+  <text x="1054" y="207" fill="#ff4d1a" font-size="11.5" class="mono">focus ring + caret</text>
 
   <!-- Row 2: #131316 -->
   <path d="M 762 284 C 792 284, 792 284, 822 284" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" />
