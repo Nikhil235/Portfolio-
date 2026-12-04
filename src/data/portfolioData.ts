@@ -82,7 +82,7 @@ export const HERO_DATA = {
     linkedin: 'https://linkedin.com',
     instagram: 'https://instagram.com',
     email: 'nikhilarjun.design@gmail.com',
-    resume: '/resume.pdf',
+    resume: `${import.meta.env.BASE_URL}resume.pdf`,
   },
   quantProject: {
     label: 'quantitative trading tools',

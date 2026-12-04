@@ -18,6 +18,13 @@ test.describe('Interactive Dark Portfolio', () => {
     }
     await expect(page.locator('header a[href="/resume.pdf"]')).toBeVisible();
     await expect(page.locator('section#home a[href="/resume.pdf"]')).toBeVisible();
+
+    const resumeRes = await page.request.get('/resume.pdf');
+    expect(resumeRes.status()).toBe(200);
+    expect(resumeRes.headers()['content-type']).toContain('application/pdf');
+    const resumeBytes = await resumeRes.body();
+    expect(resumeBytes.subarray(0, 5).toString('ascii')).toBe('%PDF-');
+    expect(resumeBytes.byteLength).toBeGreaterThan(10000);
   });
 
   test('skips preloader when reduced motion is preferred', async ({ page }) => {
