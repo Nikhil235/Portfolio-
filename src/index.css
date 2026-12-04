@@ -20,6 +20,7 @@
     background-color: #0b0b0c;
     color: #f2efe9;
     font-family: 'Satoshi', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0.005em;
     caret-color: #ff4d1a;
     scroll-behavior: auto;
     overflow-x: clip;
@@ -52,12 +53,13 @@
 
 .font-display {
   font-family: 'Clash Display', 'Space Grotesk', system-ui, sans-serif;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.02em;
+  word-spacing: 0.12em;
 }
 
 .font-sans-tight {
   font-family: 'Satoshi', 'Space Grotesk', sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
 }
 
 .font-serif-editorial {

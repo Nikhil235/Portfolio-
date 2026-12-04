@@ -9,7 +9,6 @@ import { playTactileClick } from '../hooks/useSound';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 import {
   BlurDissolvePanel,
-  EASE_OUT,
   EyebrowReveal,
   MaskedRevealLine,
   ScrollTextReveal,
@@ -85,10 +84,10 @@ function SketchPolaroidCard({
         </span>
 
         <span className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
-          <span className="font-sans-tight text-sm font-semibold tracking-[-0.02em] text-[#18181b] sm:text-[15px]">
+          <span className="font-sans-tight text-[15px] font-semibold tracking-[0em] text-[#18181b]">
             {item.title}
           </span>
-          <span className="font-mono-tech shrink-0 text-[11px] font-medium uppercase tracking-[0.12em] text-[#52525b]">
+          <span className="font-mono-tech shrink-0 text-xs font-medium uppercase tracking-[0.1em] text-[#3f3f46]">
             {item.mediumLabel ?? item.category}
           </span>
         </span>
@@ -173,36 +172,25 @@ export default function GallerySection() {
   }, []);
 
   return (
-    <section id="gallery" className="relative scroll-mt-28 py-16 md:py-24">
+    <section id="gallery" className="relative scroll-mt-24 py-16 md:py-24">
       <SectionDivider />
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
         <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 lg:flex-row lg:items-end">
           <div>
-            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#94949e]">
+            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#a3a3ad]">
               <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
               <span>04 · Sketchbook</span>
             </EyebrowReveal>
-            <h2 className="font-display relative inline-block text-[clamp(2.25rem,5vw,3.75rem)] font-semibold uppercase leading-[0.94] tracking-[-0.025em] text-[#f2efe9]">
-              <MaskedRevealLine delay={0.05}>Off the clock</MaskedRevealLine>
-              <svg
-                viewBox="0 0 280 14"
-                fill="none"
-                aria-hidden="true"
-                className="mt-1.5 block h-3 w-full max-w-[260px] overflow-visible"
-              >
-                <motion.path
-                  d="M2 10C72 3.5 196 2 278 7.5"
-                  stroke="#ff4d1a"
-                  strokeWidth="3"
-                  strokeLinecap="square"
-                  initial={reduceMotion ? false : { pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={reduceMotion ? { duration: 0 } : { duration: 0.7, delay: 0.14, ease: EASE_OUT }}
+            <h2 className="font-display text-[clamp(2.25rem,4.8vw,3.65rem)] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-[#f2efe9]">
+              <MaskedRevealLine delay={0.05}>
+                Off the clock
+                <span
+                  aria-hidden="true"
+                  className="ml-2 inline-block h-[0.17em] w-[0.17em] bg-[#ff4d1a] align-baseline"
                 />
-              </svg>
+              </MaskedRevealLine>
             </h2>
-            <SubtitleReveal className="mt-3.5 max-w-xl text-[16px] leading-relaxed text-[#b4b4bc]">
+            <SubtitleReveal className="mt-4 max-w-xl text-base leading-[1.7] text-[#c4c4cc]">
               Pen, graphite and the occasional watercolour. Where I practice seeing before I practice building.
             </SubtitleReveal>
           </div>
@@ -213,10 +201,10 @@ export default function GallerySection() {
               target="_blank"
               rel="noreferrer"
               onClick={() => playTactileClick('thock')}
-              className="inline-flex min-h-[44px] items-center gap-1.5 border border-white/20 px-4 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a] lg:min-h-[38px]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 border border-white/20 px-4 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
             >
               <span>View full archive</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
             </a>
           </div>
         </div>
@@ -327,7 +315,7 @@ export default function GallerySection() {
                   </span>
                   <h3
                     id={dialogTitleId}
-                    className="font-display mt-1.5 text-xl font-semibold uppercase tracking-[-0.02em] text-[#f2efe9] sm:text-2xl md:text-3xl"
+                    className="font-sans-tight mt-2 text-xl font-bold leading-[1.3] tracking-[0em] text-[#f2efe9] sm:text-2xl md:text-3xl"
                   >
                     {activeItem.title}
                   </h3>
@@ -354,9 +342,9 @@ export default function GallerySection() {
                   className="max-h-[60dvh] w-full object-contain"
                 />
               </div>
-              <p className="mt-4 text-[15px] leading-relaxed text-[#d4d4d8]">{activeItem.subtitle}</p>
+              <p className="mt-4 text-base leading-[1.7] text-[#d4d4d8]">{activeItem.subtitle}</p>
             </BlurDissolvePanel>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.10] pt-4 font-mono-tech text-xs text-[#94949e]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.10] pt-4 font-mono-tech text-xs text-[#a3a3ad]">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span>{activeItem.issuerOrEvent}</span>
                 {activeItem.credentialId && <span>{activeItem.credentialId}</span>}
@@ -364,7 +352,7 @@ export default function GallerySection() {
 
               {sketchItems.length > 1 && (
                 <div className="flex items-center gap-2">
-                  <span className="tabular-nums text-[#b4b4bc]">
+                  <span className="tabular-nums text-[#c4c4cc]">
                     {String(activeIndex + 1).padStart(2, '0')} / {String(sketchItems.length).padStart(2, '0')}
                   </span>
                   <button
@@ -419,41 +407,41 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative scroll-mt-28 overflow-hidden bg-[#0b0b0c] px-4 pt-16 md:px-8 md:pt-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#0b0b0c] px-4 pt-16 md:px-8 md:pt-24"
     >
       <SectionDivider />
       <div className="mx-auto w-full max-w-[1200px]">
-        {/* Top Split Contact Band (Team Apex Drop-Alert Style) */}
+        {/* Top Split Contact Band */}
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.10] pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#94949e]">
+            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#a3a3ad]">
               <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
               <span>05 · Contact</span>
             </EyebrowReveal>
 
-            <div className="mb-4 flex flex-wrap items-center gap-2.5 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#b4b4bc]">
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-emerald-400" />
+            <div className="mb-4 flex flex-wrap items-center gap-2.5 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#c4c4cc]">
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-emerald-400" />
               <span>Open to Frontend &amp; Design Engineering roles</span>
             </div>
 
-            <h2 className="font-display max-w-xl text-[clamp(2.25rem,5vw,4rem)] font-semibold uppercase leading-[0.94] tracking-[-0.025em] text-[#f2efe9]">
+            <h2 className="font-display max-w-xl text-[clamp(2.2rem,4.7vw,3.75rem)] font-semibold uppercase leading-[1.12] tracking-[0.02em] text-[#f2efe9]">
               <MaskedRevealLine delay={0.05}>
                 Let&apos;s build something together
                 <span
                   aria-hidden="true"
-                  className="ml-1.5 inline-block h-[0.17em] w-[0.17em] bg-[#ff4d1a] align-baseline"
+                  className="ml-2 inline-block h-[0.17em] w-[0.17em] bg-[#ff4d1a] align-baseline"
                 />
               </MaskedRevealLine>
             </h2>
 
-            <SubtitleReveal className="mt-4 max-w-lg text-[16px] leading-relaxed text-[#b4b4bc]">
+            <SubtitleReveal className="mt-4 max-w-lg text-base leading-[1.7] text-[#c4c4cc]">
               Have a design system to scale, a React interface to build, or a role open on your team? Copy my email
               address or open your mail client directly.
             </SubtitleReveal>
           </div>
 
           <ScrollTextReveal delay={0.12} className="lg:col-span-6">
-            <div className="flex flex-col border border-white/20 bg-[#121215] sm:flex-row sm:items-stretch">
+            <div className="flex flex-col border border-white/25 bg-[#121215] sm:flex-row sm:items-stretch">
               <div className="flex min-w-0 flex-1 items-center px-4 py-3.5 sm:px-5">
                 <span className="font-mono-tech select-all break-all text-sm font-medium text-[#f2efe9] sm:break-normal md:text-base">
                   {email}
@@ -467,7 +455,7 @@ export function Footer() {
                 className={`inline-flex min-h-[50px] shrink-0 whitespace-nowrap items-center justify-center gap-2 px-6 py-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                   copied
                     ? 'bg-emerald-400 text-[#0b0b0c]'
-                    : 'bg-[#ff4d1a] text-[#0b0b0c] hover:bg-[#f2efe9]'
+                    : 'bg-[#f2efe9] text-[#0b0b0c] hover:bg-[#ff4d1a] hover:text-[#0b0b0c]'
                 }`}
               >
                 {copied ? (
@@ -485,17 +473,17 @@ export function Footer() {
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono-tech text-xs text-[#94949e]">
+              <p className="font-mono-tech text-xs text-[#a3a3ad]">
                 Typically replies within 24 hours · Full-time &amp; contract engineering.
               </p>
 
               <a
                 href={`mailto:${email}`}
                 onClick={() => playTactileClick('click')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#ff4d1a] hover:decoration-[#ff4d1a]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#ff4d1a] hover:decoration-[#ff4d1a]"
               >
                 <span>Open in Mail App</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
               </a>
             </div>
           </ScrollTextReveal>
@@ -504,11 +492,11 @@ export function Footer() {
         {/* Middle 3-Column Architectural Footer */}
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.10] py-12 sm:grid-cols-3">
           <div>
-            <div className="inline-flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-[-0.02em] text-[#f2efe9]">
+            <div className="inline-flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-[0.02em] text-[#f2efe9]">
               <span aria-hidden="true" className="h-2 w-2 bg-[#ff4d1a]" />
               <span>{HERO_DATA.name}</span>
             </div>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#b4b4bc]">
+            <p className="mt-3 max-w-xs text-base leading-[1.7] text-[#c4c4cc]">
               Design engineer bridging Figma token systems and production React interfaces from Bangalore, India.
             </p>
             <div className="mt-5 flex items-center gap-2">
@@ -524,7 +512,7 @@ export function Footer() {
                   rel="noreferrer"
                   aria-label={label}
                   onClick={() => playTactileClick('click')}
-                  className="grid h-11 w-11 place-items-center border border-white/15 bg-[#121215] text-[#b4b4bc] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
+                  className="grid h-11 w-11 place-items-center border border-white/20 bg-[#121215] text-[#c4c4cc] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -533,10 +521,10 @@ export function Footer() {
           </div>
 
           <div>
-            <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff4d1a]">
+            <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#ff4d1a]">
               Sections
             </span>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-1 text-base">
               {[
                 { label: 'Selected Work', href: '#field-notes' },
                 { label: 'About & Craft', href: '#about' },
@@ -546,7 +534,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-flex min-h-[36px] items-center text-[#b4b4bc] transition-colors hover:text-[#f2efe9]"
+                    className="inline-flex min-h-[44px] items-center text-[#c4c4cc] transition-colors hover:text-[#f2efe9]"
                   >
                     {item.label}
                   </a>
@@ -556,48 +544,48 @@ export function Footer() {
           </div>
 
           <div>
-            <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff4d1a]">
+            <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#ff4d1a]">
               Direct
             </span>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-1 text-base">
               <li>
                 <a
                   href={s.resume}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => playTactileClick('click')}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-[#f2efe9] transition-colors hover:text-[#ff4d1a]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-[#f2efe9] transition-colors hover:text-[#ff4d1a]"
                 >
                   <span>Résumé PDF</span>
-                  <ArrowDownToLine className="h-3.5 w-3.5 shrink-0" />
+                  <ArrowDownToLine className="h-4 w-4 shrink-0" />
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${email}`}
-                  className="inline-flex min-h-[36px] items-center text-[#b4b4bc] transition-colors hover:text-[#f2efe9]"
+                  className="inline-flex min-h-[44px] items-center text-[#c4c4cc] transition-colors hover:text-[#f2efe9]"
                 >
                   {email}
                 </a>
               </li>
-              <li className="font-mono-tech pt-1 text-xs text-[#94949e]">{HERO_DATA.locationTag}</li>
+              <li className="font-mono-tech pt-2 text-xs text-[#a3a3ad]">{HERO_DATA.locationTag}</li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Copyright + Legal Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-4 py-6 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+        <div className="flex flex-wrap items-center justify-between gap-4 py-6 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#a3a3ad]">
           <span>© 2026 {HERO_DATA.name}</span>
           <span>Figma to Production React</span>
         </div>
       </div>
 
-      {/* Monumental Outlined Bottom Watermark (matching teamapex.gg) */}
+      {/* Monumental Outlined Bottom Watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none overflow-hidden pt-2 text-center"
       >
-        <div className="font-display apex-watermark-outline whitespace-nowrap text-[clamp(3.1rem,13vw,11.2rem)] font-bold uppercase leading-[0.82] tracking-[-0.03em]">
+        <div className="font-display apex-watermark-outline whitespace-nowrap text-[clamp(2.85rem,12.2vw,10.5rem)] font-bold uppercase leading-[0.88] tracking-[0.02em]">
           {HERO_DATA.name}
         </div>
       </div>

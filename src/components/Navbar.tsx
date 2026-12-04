@@ -104,9 +104,9 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
               onNav('#home');
             }}
             aria-label="Scroll to top"
-            className="inline-flex min-h-[44px] items-center gap-3 text-left transition-opacity hover:opacity-85 lg:min-h-[36px]"
+            className="inline-flex min-h-[44px] items-center gap-3 text-left transition-opacity hover:opacity-85"
           >
-            <span className="inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[-0.02em] text-[#f2efe9] sm:text-base">
+            <span className="inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-[0.02em] text-[#f2efe9] sm:text-base">
               <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-[#ff4d1a]" />
               <span>{HERO_DATA.name}</span>
             </span>
@@ -127,8 +127,8 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
                       setActive(l.href);
                       onNav(l.href);
                     }}
-                    className={`relative min-h-[44px] px-3 py-2 font-mono-tech text-[11.5px] font-medium uppercase tracking-[0.12em] transition-colors lg:min-h-[36px] ${
-                      isActive ? 'text-[#f2efe9]' : 'text-[#b4b4bc] hover:text-[#f2efe9]'
+                    className={`relative min-h-[44px] px-3 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
+                      isActive ? 'text-[#f2efe9]' : 'text-[#c4c4cc] hover:text-[#f2efe9]'
                     }`}
                   >
                     {l.label}
@@ -143,7 +143,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
                             ? { duration: 0 }
                             : { type: 'spring', duration: 0.3, bounce: 0 }
                         }
-                        className="absolute inset-x-3 bottom-1 h-[2px] bg-[#ff4d1a]"
+                        className="absolute inset-x-3 bottom-1.5 h-[2px] bg-[#ff4d1a]"
                       />
                     )}
                   </button>
@@ -160,7 +160,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
               rel="noreferrer"
               aria-label="Open Résumé PDF"
               onClick={() => playTactileClick('click')}
-              className="hidden min-h-[44px] items-center gap-1.5 border border-white/20 px-3 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a] sm:inline-flex lg:min-h-[36px]"
+              className="hidden min-h-[44px] items-center gap-1.5 border border-white/20 px-3.5 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a] sm:inline-flex"
             >
               <span>Résumé</span>
               <ArrowDownToLine className="h-3.5 w-3.5 shrink-0" />
@@ -175,7 +175,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
               aria-label={soundOn ? 'Mute sound' : 'Enable sound'}
               aria-pressed={soundOn}
               title={soundOn ? 'Tactile WebAudio sound ON (click to mute)' : 'Sound is muted (click to enable)'}
-              className="grid h-11 w-11 place-items-center border border-transparent text-[#b4b4bc] transition-colors hover:border-white/15 hover:bg-white/[0.04] hover:text-[#f2efe9] lg:h-9 lg:w-9"
+              className="grid h-11 w-11 place-items-center border border-transparent text-[#c4c4cc] transition-colors hover:border-white/20 hover:bg-white/[0.04] hover:text-[#f2efe9]"
             >
               {soundOn ? (
                 <Volume2 className="h-4 w-4 text-[#ff4d1a]" />
@@ -196,7 +196,7 @@ export default function Navbar({ onNav }: { onNav: (href: string) => void }) {
                 rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
                 aria-label={label}
                 onClick={() => playTactileClick('click')}
-                className="hidden h-9 w-9 place-items-center border border-transparent text-[#b4b4bc] transition-colors hover:border-white/15 hover:bg-white/[0.04] hover:text-[#f2efe9] lg:grid"
+                className="hidden h-11 w-11 place-items-center border border-transparent text-[#c4c4cc] transition-colors hover:border-white/20 hover:bg-white/[0.04] hover:text-[#f2efe9] lg:grid"
               >
                 <Icon className="h-4 w-4" />
               </a>

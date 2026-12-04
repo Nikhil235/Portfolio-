@@ -2,6 +2,7 @@
 import tokenArchitectureImg from '../assets/token-architecture-diagram.svg';
 import xauproImg from '../assets/projects/xaupro-dashboard.jpg';
 import uiChecklistAppImg from '../assets/projects/ui-checklist-app.jpg';
+import nexastoreImg from '../assets/projects/nexastore-india.jpg';
 import oliCoffeeImg from '../assets/projects/oli-coffee.jpg';
 import solaraFieldsImg from '../assets/projects/solara-fields.jpg';
 import arborCrmImg from '../assets/projects/arbor-crm.jpg';
@@ -127,7 +128,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: '2023 — Present',
     location: 'Bangalore, India',
     impact:
-      'Designed and built five live web applications end-to-end across fintech, design QA, hospitality, agrivoltaic modeling, and B2B SaaS.',
+      'Designed and built six live web applications end-to-end across e-commerce, fintech, design QA, hospitality, agrivoltaic modeling, and B2B SaaS.',
     description:
       'Handling information architecture, Figma layout, interaction states, and production React and TypeScript implementation as a single workflow.',
     stack: ['Figma', 'React 19', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
@@ -173,7 +174,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     date: '2025',
     title: 'Arbor CRM: Calm Sales & Pipeline Platform',
     role: 'Design & React build',
-    outcome: '5-view interactive CRM preview + Cmd+K palette',
+    outcome: 'Interactive 5-view workspace · zero-signup live preview',
     excerpt:
       'SaaS flagship with an embedded interactive workspace showing unified customer timelines, automated routing, and Cmd+K search.',
     image: arborCrmImg,
@@ -197,7 +198,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     date: '2025',
     title: 'Solara Fields: Agrivoltaic Scenario Modeler',
     role: 'Design & React build',
-    outcome: 'Live agrivoltaic yield & MWh pitch calculator',
+    outcome: 'Real-time dual-yield & MWh recalculation for live pitches',
     excerpt:
       'Interactive pitch calculator modeling crop yield retention (103.1%), solar output (17,868 MWh), and water savings live.',
     image: solaraFieldsImg,
@@ -221,7 +222,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     date: '2025',
     title: 'Oli Coffee: Konkan Roastery & Cafe',
     role: 'Design & React build',
-    outcome: 'Bilingual EN/MR storefront + estate menu',
+    outcome: 'Bilingual EN/MR entry with instant skip + estate provenance menu',
     excerpt:
       'Editorial site for a Kolhapur specialty cafe pairing Ratnagiri Estate provenance with a bilingual welcome and curated menu.',
     image: oliCoffeeImg,
@@ -239,13 +240,37 @@ export const FEATURED_BLOGS: BlogPost[] = [
     ],
   },
   {
+    id: 'nexastore-india',
+    tag: 'E-Commerce',
+    projectType: 'Self-initiated',
+    date: '2026',
+    title: 'NexaStore India: Precision Tech Storefront',
+    role: 'Design & Next.js build',
+    outcome: '12-SKU catalog · Ctrl+K search, slide-out bag & order tracking',
+    excerpt:
+      'Responsive India hardware storefront for audio, desk, and GaN power gear with instant search, INR pricing, GST billing cues, and admin tools.',
+    image: nexastoreImg,
+    accentColor: '#d9a441',
+    liveUrl: 'https://nexastore-india.vercel.app/',
+    problem:
+      'Consumer hardware stores in India often bury key specs, GST invoice details, and shipping terms under cluttered promo banners and sluggish navigation.',
+    designDecision:
+      'Paired a warm archival-light editorial catalog with spec-first product cards, Ctrl+K quick search, a slide-out bag drawer, and dedicated order tracking.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Ctrl+K Search', 'Vercel'],
+    content: [
+      'Curated 12-product catalog spanning Audio, Desk, Power, Wearables, and Everyday Carry with INR pricing and spec summaries.',
+      'Keyboard-accessible Ctrl+K search, slide-out Your Bag drawer, NEXA10 checkout code cues, and self-serve Track Order flow.',
+      'Localized for India with Bengaluru dispatch messaging, BIS certification specs, COD thresholds, B2B GST invoice clarity, and store admin tooling.',
+    ],
+  },
+  {
     id: 'ui-checklist',
     tag: 'Design Tool',
     projectType: 'Self-initiated',
     date: '2025',
     title: 'The 101-Point UI Checklist',
     role: 'Design & React build',
-    outcome: '101 persisted QA checks across 8 categories',
+    outcome: '101 tri-state audit checks · client-side save & report export',
     excerpt:
       'Interactive visual QA review suite covering typography, layout, color, imagery, and UI tactics with client-side persistence.',
     image: uiChecklistAppImg,
@@ -269,7 +294,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     date: '2025',
     title: 'XAUPro: Gold Trading & Signal Workspace',
     role: 'Design & React build',
-    outcome: 'Multi-timeframe workspace + macro signal filters',
+    outcome: '1M–4H candlestick terminal + simulated paper risk ledger',
     excerpt:
       'Dark paper-trading terminal combining multi-timeframe XAU/USD views, macro intelligence filters, and risk tracking.',
     image: xauproImg,
@@ -294,7 +319,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     date: '2024',
     title: 'Three-Tier Token Architecture & Variant Matrix',
     role: 'Systems architecture',
-    outcome: '52 typed UI states across Figma & React 19',
+    outcome: '16 SearchBar + 36 Danger Button states · zero hardcoded hex',
     excerpt:
       'Figma Auto-Layout and React component architecture mapping primitive, semantic, and component tokens across 52 UI states.',
     image: tokenArchitectureImg,

@@ -14,20 +14,6 @@ import {
   SubtitleReveal,
 } from './EditorialMotion';
 
-const PROJECT_FILTERS = ['All', 'SaaS & Tools', 'Product Sites', 'Systems'] as const;
-type ProjectFilter = (typeof PROJECT_FILTERS)[number];
-
-function matchesProjectFilter(b: BlogPost, filter: ProjectFilter): boolean {
-  if (filter === 'All') return true;
-  if (filter === 'SaaS & Tools') {
-    return b.tag === 'B2B SaaS' || b.tag === 'Design Tool' || b.tag === 'Fintech';
-  }
-  if (filter === 'Product Sites') {
-    return b.tag === 'Climate Tech' || b.tag === 'Hospitality';
-  }
-  return b.tag === 'Design Systems';
-}
-
 function ViewfinderCorners({ className = 'border-white/35' }: { className?: string }) {
   return (
     <>
@@ -45,94 +31,100 @@ function ExperienceList() {
 
   return (
     <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-      <div className="min-w-0 space-y-4 lg:col-span-7">
-        {EXPERIENCE_ITEMS.map((e, i) => {
-          const isSelected = activeIdx === i;
-          return (
-            <div
-              key={e.id}
-              role="button"
-              tabIndex={0}
-              aria-pressed={isSelected}
-              onMouseEnter={() => {
-                if (activeIdx !== i) {
-                  setActiveIdx(i);
-                  playTactileClick('click');
-                }
-              }}
-              onClick={() => {
-                setActiveIdx(i);
-                playTactileClick('thock');
-              }}
-              onKeyDown={(ev) => {
-                if (ev.key === 'Enter' || ev.key === ' ') {
-                  ev.preventDefault();
+      <div className="min-w-0 lg:col-span-7">
+        <p className="mb-4 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#a3a3ad]">
+          Select any chapter (click, tap, or press Enter) to preview
+        </p>
+
+        <div className="space-y-4">
+          {EXPERIENCE_ITEMS.map((e, i) => {
+            const isSelected = activeIdx === i;
+            return (
+              <div
+                key={e.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isSelected}
+                onMouseEnter={() => {
+                  if (activeIdx !== i) {
+                    setActiveIdx(i);
+                    playTactileClick('click');
+                  }
+                }}
+                onClick={() => {
                   setActiveIdx(i);
                   playTactileClick('thock');
-                }
-              }}
-              className={`group relative cursor-pointer border bg-[#121215] p-5 transition-colors sm:p-6 ${
-                isSelected
-                  ? 'border-[#ff4d1a] shadow-[4px_4px_0_0_#ff4d1a]'
-                  : 'border-white/[0.10] hover:border-white/30'
-              }`}
-            >
-              <ScrollTextReveal delay={i * 0.055}>
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
-                  <span className="inline-flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className={`h-1.5 w-1.5 ${isSelected ? 'bg-[#ff4d1a]' : 'bg-white/25'}`}
-                    />
-                    <span>
-                      {e.index} · {e.organization}
+                }}
+                onKeyDown={(ev) => {
+                  if (ev.key === 'Enter' || ev.key === ' ') {
+                    ev.preventDefault();
+                    setActiveIdx(i);
+                    playTactileClick('thock');
+                  }
+                }}
+                className={`group relative cursor-pointer border bg-[#121215] p-6 transition-colors sm:p-7 ${
+                  isSelected
+                    ? 'border-[#ff4d1a] shadow-[4px_4px_0_0_#ff4d1a]'
+                    : 'border-white/[0.12] hover:border-white/35'
+                }`}
+              >
+                <ScrollTextReveal delay={i * 0.055}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs uppercase leading-[1.5] tracking-[0.1em] text-[#a3a3ad]">
+                    <span className="inline-flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 ${isSelected ? 'bg-[#ff4d1a]' : 'bg-white/30'}`}
+                      />
+                      <span>
+                        {e.index} · {e.organization}
+                      </span>
                     </span>
-                  </span>
-                  <span>{e.period}</span>
-                </div>
-
-                <div className="mt-3 flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-display text-xl font-semibold uppercase tracking-[-0.015em] text-[#f2efe9]">
-                      {e.role}
-                    </h3>
-                    <p className="mt-0.5 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
-                      {e.location}
-                    </p>
+                    <span>{e.period}</span>
                   </div>
 
-                  {e.liveUrl && (
-                    <a
-                      href={e.liveUrl}
-                      onClick={(ev) => {
-                        ev.stopPropagation();
-                        playTactileClick('thock');
-                      }}
-                      aria-label={`View Selected Work from ${e.role}`}
-                      title="Jump to Selected Work"
-                      className="grid h-11 w-11 shrink-0 place-items-center border border-white/15 text-[#b4b4bc] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a] lg:h-9 lg:w-9"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
-                </div>
+                  <div className="mt-3.5 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-sans-tight text-[21px] font-bold leading-[1.3] tracking-[0em] text-[#f2efe9]">
+                        {e.role}
+                      </h3>
+                      <p className="mt-1.5 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
+                        {e.location}
+                      </p>
+                    </div>
 
-                <p className="mt-3 text-[15.5px] leading-relaxed text-[#b4b4bc]">{e.impact}</p>
+                    {e.liveUrl && (
+                      <a
+                        href={e.liveUrl}
+                        onClick={(ev) => {
+                          ev.stopPropagation();
+                          playTactileClick('thock');
+                        }}
+                        aria-label={`View Selected Work from ${e.role}`}
+                        title="Jump to Selected Work"
+                        className="grid h-11 w-11 shrink-0 place-items-center border border-white/20 text-[#c4c4cc] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
 
-                <div className="mt-4 border-t border-white/[0.08] pt-3 font-mono-tech text-[11px] uppercase tracking-[0.08em] text-[#94949e]">
-                  {e.stack.join(' · ')}
-                </div>
-              </ScrollTextReveal>
-            </div>
-          );
-        })}
+                  <p className="mt-3.5 text-base leading-[1.7] text-[#c4c4cc]">{e.impact}</p>
+
+                  <div className="mt-4 border-t border-white/[0.08] pt-3.5 font-mono-tech text-xs uppercase leading-[1.6] tracking-[0.08em] text-[#a3a3ad]">
+                    {e.stack.join(' · ')}
+                  </div>
+                </ScrollTextReveal>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Beside-Row Viewfinder Preview Card */}
-      <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-5">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
         <BlurDissolvePanel
           panelKey={activeItem.id}
-          className="border border-white/[0.12] bg-[#121215]"
+          className="border border-white/[0.14] bg-[#121215]"
         >
           <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.10] bg-[#141418]">
             <ViewfinderCorners className="border-white/40" />
@@ -140,35 +132,39 @@ function ExperienceList() {
               src={activeItem.previewImage}
               alt={`${activeItem.role} preview`}
               loading="lazy"
-              className="h-full w-full object-cover object-top"
+              className={`h-full w-full ${
+                activeItem.id === 'exp-02' ? 'object-contain bg-[#101013] p-2' : 'object-cover object-top'
+              }`}
             />
           </div>
 
-          <div className="p-5 sm:p-6">
-            <h4 className="font-display text-lg font-semibold uppercase tracking-[-0.015em] text-[#f2efe9]">
+          <div className="p-6 sm:p-7">
+            <h4 className="font-sans-tight text-lg font-bold leading-[1.35] tracking-[0em] text-[#f2efe9]">
               {activeItem.role}
             </h4>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#b4b4bc]">{activeItem.description}</p>
+            <p className="mt-2.5 text-base leading-[1.7] text-[#c4c4cc]">{activeItem.description}</p>
 
-            {/* Team Apex Horizontal Key-Value Spec Table */}
-            <dl className="mt-5 divide-y divide-white/[0.08] border-t border-white/[0.10] text-[13px]">
-              <div className="flex items-baseline justify-between gap-4 py-2.5">
-                <dt className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+            {/* Key-Value Spec Table */}
+            <dl className="mt-5 divide-y divide-white/[0.08] border-t border-white/[0.10] text-sm">
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="font-mono-tech text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
                   Organization
                 </dt>
-                <dd className="text-right text-[#f2efe9]">{activeItem.organization}</dd>
+                <dd className="text-right leading-[1.5] text-[#f2efe9]">{activeItem.organization}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 py-2.5">
-                <dt className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="font-mono-tech text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
                   Period
                 </dt>
-                <dd className="text-right font-mono-tech text-xs text-[#f2efe9]">{activeItem.period}</dd>
+                <dd className="text-right font-mono-tech text-xs leading-[1.5] text-[#f2efe9]">
+                  {activeItem.period}
+                </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 py-2.5">
-                <dt className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="font-mono-tech text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
                   Location
                 </dt>
-                <dd className="text-right text-[#f2efe9]">{activeItem.location}</dd>
+                <dd className="text-right leading-[1.5] text-[#f2efe9]">{activeItem.location}</dd>
               </div>
             </dl>
           </div>
@@ -182,11 +178,13 @@ function CaseStudyCard({
   b,
   index,
   isSelected,
+  isWide = false,
   onSelect,
 }: {
   b: BlogPost;
   index: number;
   isSelected: boolean;
+  isWide?: boolean;
   onSelect: () => void;
 }) {
   const isRepo = Boolean(b.liveUrl?.includes('github.com'));
@@ -198,16 +196,16 @@ function CaseStudyCard({
         onSelect();
       }}
       className={`group flex min-w-0 cursor-pointer flex-col border bg-[#121215] transition-colors ${
-        isSelected ? 'border-[#ff4d1a]' : 'border-white/[0.10] hover:border-white/30'
-      }`}
+        isWide ? 'md:col-span-2 md:grid md:grid-cols-12' : ''
+      } ${isSelected ? 'border-[#ff4d1a]' : 'border-white/[0.12] hover:border-white/35'}`}
     >
       <div
         className={`relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.10] ${
-          b.darkSurface ? 'bg-[#1c1c22] p-2.5 sm:p-3' : 'bg-[#0b0b0c]'
-        }`}
+          isWide ? 'md:col-span-7 md:aspect-auto md:h-full md:border-b-0 md:border-r' : ''
+        } ${b.darkSurface ? 'bg-[#1c1c22] p-2.5 sm:p-3' : 'bg-[#0b0b0c]'}`}
       >
-        <ViewfinderCorners className="border-white/35 opacity-60 transition-opacity group-hover:border-[#ff4d1a] group-hover:opacity-100" />
-        <span className="pointer-events-none absolute right-2.5 top-2.5 z-10 border border-white/15 bg-[#0b0b0c]/90 px-2 py-0.5 font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[#f2efe9]">
+        <ViewfinderCorners className="border-white/40 opacity-60 transition-opacity group-hover:border-[#ff4d1a] group-hover:opacity-100" />
+        <span className="pointer-events-none absolute right-2.5 top-2.5 z-10 border border-white/20 bg-[#0b0b0c]/95 px-2.5 py-0.5 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#f2efe9]">
           NO. {String(index + 1).padStart(2, '0')}
         </span>
 
@@ -230,29 +228,33 @@ function CaseStudyCard({
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+      <div
+        className={`flex flex-1 flex-col justify-between p-6 sm:p-7 ${isWide ? 'md:col-span-5' : ''}`}
+      >
         <ScrollTextReveal delay={(index % 2) * 0.06}>
-          <div className="mb-2.5 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+          <div className="mb-3 font-mono-tech text-xs uppercase leading-[1.5] tracking-[0.1em] text-[#a3a3ad]">
             {b.tag} · {b.projectType} · {b.date}
           </div>
-          <h3 className="font-display text-xl font-semibold uppercase leading-snug tracking-[-0.015em] text-[#f2efe9]">
+          <h3 className="font-sans-tight text-[21px] font-bold leading-[1.32] tracking-[0em] text-[#f2efe9] sm:text-[22px]">
             {b.title}
           </h3>
-          <p className="mt-2.5 text-[15px] leading-relaxed text-[#b4b4bc]">{b.excerpt}</p>
+          <p className="mt-3 text-base leading-[1.7] text-[#c4c4cc]">{b.excerpt}</p>
 
-          {/* Horizontal Hairline Spec Table */}
-          <dl className="mt-5 divide-y divide-white/[0.08] border-t border-white/[0.10] text-[13px] leading-snug">
-            <div className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="shrink-0 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
-                Role
+          {/* Horizontal Hairline Proof Table (Stack + Outcome) */}
+          <dl className="mt-5 divide-y divide-white/[0.08] border-t border-white/[0.10] text-sm leading-[1.5]">
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="shrink-0 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
+                Stack
               </dt>
-              <dd className="text-right text-[#f2efe9]">{b.role}</dd>
+              <dd className="text-right font-mono-tech text-xs leading-[1.55] text-[#e4e4e7]">
+                {b.stack.slice(0, 4).join(' · ')}
+              </dd>
             </div>
-            <div className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="shrink-0 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+            <div className="flex items-baseline justify-between gap-4 py-3">
+              <dt className="shrink-0 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
                 Outcome
               </dt>
-              <dd className="text-right text-[#f2efe9]">{b.outcome}</dd>
+              <dd className="text-right leading-[1.55] text-[#f2efe9]">{b.outcome}</dd>
             </div>
           </dl>
         </ScrollTextReveal>
@@ -267,7 +269,7 @@ function CaseStudyCard({
               playTactileClick('thock');
               onSelect();
             }}
-            className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:bg-[#ff4d1a] hover:text-[#0b0b0c]"
+            className="inline-flex min-h-[44px] items-center border border-white/25 px-4 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[#f2efe9] transition-colors hover:border-[#ff4d1a] hover:bg-[#ff4d1a] hover:text-[#0b0b0c]"
           >
             <span>{isSelected ? 'Reading' : 'Read case study'}</span>
           </button>
@@ -282,10 +284,10 @@ function CaseStudyCard({
                 playTactileClick('thock');
               }}
               aria-label={`Visit ${b.title} live`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 px-2.5 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] transition-colors hover:text-[#ff4d1a]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 px-3 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-[#f2efe9] transition-colors hover:text-[#ff4d1a]"
             >
               <span>{isRepo ? 'GitHub' : 'Live site'}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
             </a>
           )}
         </div>
@@ -295,12 +297,10 @@ function CaseStudyCard({
 }
 
 export function FieldNotesGrid() {
-  const [selectedFilter, setSelectedFilter] = useState<ProjectFilter>('All');
   const [activeStudyId, setActiveStudyId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogTitleId = useId();
 
-  const visibleBlogs = FEATURED_BLOGS.filter((b) => matchesProjectFilter(b, selectedFilter));
   const total = FEATURED_BLOGS.length;
   const activeIdx = activeStudyId ? FEATURED_BLOGS.findIndex((b) => b.id === activeStudyId) : -1;
   const activeStudy = activeIdx >= 0 ? FEATURED_BLOGS[activeIdx] : null;
@@ -362,71 +362,44 @@ export function FieldNotesGrid() {
     <section
       id="field-notes"
       aria-label="Selected Work and Case Studies"
-      className="relative scroll-mt-28 py-16 md:py-24"
+      className="relative scroll-mt-24 py-16 md:py-24"
     >
       <SectionDivider />
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
-        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end">
           <div>
-            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#94949e]">
+            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#a3a3ad]">
               <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
               <span>01 · The Archive</span>
             </EyebrowReveal>
-            <h2 className="font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold uppercase leading-[0.96] tracking-[-0.025em] text-[#f2efe9]">
-              <MaskedRevealLine>Selected work</MaskedRevealLine>
+            <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.6rem)] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-[#f2efe9]">
+              <MaskedRevealLine>
+                Selected work
+                <span
+                  aria-hidden="true"
+                  className="ml-2 inline-block h-[0.17em] w-[0.17em] bg-[#ff4d1a] align-baseline"
+                />
+              </MaskedRevealLine>
             </h2>
           </div>
 
-          <SubtitleReveal className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#94949e]">
-            {String(visibleBlogs.length).padStart(2, '0')} Builds
+          <SubtitleReveal className="max-w-md text-base leading-[1.7] text-[#c4c4cc]">
+            Self-initiated to shipping standards—built end-to-end without a client brief, from tokens and UI
+            state machines to live deployment.
           </SubtitleReveal>
         </div>
 
-        {/* Sharp Team Apex Filter Bar */}
-        <div
-          role="tablist"
-          aria-label="Filter selected projects"
-          className="mb-10 flex flex-wrap items-center gap-2"
-        >
-          {PROJECT_FILTERS.map((filter) => {
-            const count = FEATURED_BLOGS.filter((b) => matchesProjectFilter(b, filter)).length;
-            const isSelected = selectedFilter === filter;
-            return (
-              <button
-                key={filter}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => {
-                  playTactileClick('click');
-                  setSelectedFilter(filter);
-                }}
-                className={`inline-flex min-h-[44px] items-center gap-2 border px-4 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
-                  isSelected
-                    ? 'border-[#f2efe9] bg-[#f2efe9] text-[#0b0b0c]'
-                    : 'border-white/15 bg-transparent text-[#b4b4bc] hover:border-white/40 hover:text-[#f2efe9]'
-                }`}
-              >
-                <span>{filter}</span>
-                <span className={isSelected ? 'text-[#ff4d1a]' : 'text-[#94949e]'}>{count}</span>
-              </button>
-            );
-          })}
-        </div>
-
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
-          {visibleBlogs.map((b) => {
-            const globalIndex = FEATURED_BLOGS.findIndex((item) => item.id === b.id);
-            return (
-              <CaseStudyCard
-                key={b.id}
-                b={b}
-                index={globalIndex >= 0 ? globalIndex : 0}
-                isSelected={b.id === activeStudyId}
-                onSelect={() => setActiveStudyId(b.id)}
-              />
-            );
-          })}
+          {FEATURED_BLOGS.map((b, idx) => (
+            <CaseStudyCard
+              key={b.id}
+              b={b}
+              index={idx}
+              isSelected={b.id === activeStudyId}
+              isWide={total % 2 === 1 && idx === total - 1}
+              onSelect={() => setActiveStudyId(b.id)}
+            />
+          ))}
         </div>
       </div>
 
@@ -460,12 +433,12 @@ export function FieldNotesGrid() {
                   </span>
                   <h3
                     id={dialogTitleId}
-                    className="font-display mt-1.5 text-xl font-semibold uppercase tracking-[-0.02em] text-[#f2efe9] sm:text-2xl md:text-3xl"
+                    className="font-sans-tight mt-2 text-xl font-bold leading-[1.3] tracking-[0em] text-[#f2efe9] sm:text-2xl md:text-3xl"
                   >
                     {activeStudy.title}
                   </h3>
-                  <p className="mt-1.5 font-mono-tech text-xs text-[#b4b4bc]">
-                    {activeStudy.role} · {activeStudy.outcome}
+                  <p className="mt-2 font-mono-tech text-xs leading-[1.5] text-[#c4c4cc]">
+                    {activeStudy.outcome}
                   </p>
                 </BlurDissolvePanel>
               </div>
@@ -495,25 +468,25 @@ export function FieldNotesGrid() {
               </div>
 
               <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="border border-white/[0.10] bg-[#121215] p-4">
-                  <span className="font-mono-tech block text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+                <div className="border border-white/[0.12] bg-[#121215] p-5">
+                  <span className="font-mono-tech block text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
                     Problem
                   </span>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#d4d4d8]">{activeStudy.problem}</p>
+                  <p className="mt-2 text-base leading-[1.7] text-[#d4d4d8]">{activeStudy.problem}</p>
                 </div>
-                <div className="border border-white/[0.10] bg-[#121215] p-4">
-                  <span className="font-mono-tech block text-[11px] uppercase tracking-[0.12em] text-[#94949e]">
+                <div className="border border-white/[0.12] bg-[#121215] p-5">
+                  <span className="font-mono-tech block text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
                     Design decision
                   </span>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#d4d4d8]">
+                  <p className="mt-2 text-base leading-[1.7] text-[#d4d4d8]">
                     {activeStudy.designDecision}
                   </p>
                 </div>
               </div>
 
-              <ul className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
+              <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4">
                 {activeStudy.content.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#d4d4d8]">
+                  <li key={point} className="flex items-start gap-2.5 text-base leading-[1.7] text-[#d4d4d8]">
                     <span aria-hidden="true" className="font-mono-tech mt-0.5 shrink-0 text-[#ff4d1a]">
                       —
                     </span>
@@ -522,7 +495,7 @@ export function FieldNotesGrid() {
                 ))}
               </ul>
 
-              <div className="mt-4 font-mono-tech text-xs uppercase tracking-[0.08em] text-[#94949e]">
+              <div className="mt-4 font-mono-tech text-xs uppercase tracking-[0.08em] text-[#a3a3ad]">
                 Stack: {activeStudy.stack.join(' · ')}
               </div>
             </BlurDissolvePanel>
@@ -535,7 +508,7 @@ export function FieldNotesGrid() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => playTactileClick('thock')}
-                    className="apex-chamfer inline-flex min-h-[44px] items-center gap-2 bg-[#ff4d1a] px-5 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#0b0b0c] transition-colors hover:bg-[#f2efe9]"
+                    className="apex-chamfer inline-flex min-h-[44px] items-center gap-2 bg-[#f2efe9] px-5 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#0b0b0c] transition-colors hover:bg-[#ff4d1a] hover:text-[#0b0b0c]"
                   >
                     <span>
                       {activeStudy.liveUrl.includes('github.com')
@@ -544,7 +517,7 @@ export function FieldNotesGrid() {
                     </span>
                     <ArrowUpRight className="h-4 w-4 shrink-0" />
                   </a>
-                  <span className="font-mono-tech text-xs text-[#94949e]">
+                  <span className="font-mono-tech text-xs text-[#a3a3ad]">
                     {new URL(activeStudy.liveUrl).host}
                   </span>
                 </div>
@@ -554,7 +527,7 @@ export function FieldNotesGrid() {
 
               {total > 1 && (
                 <div className="flex items-center gap-2 font-mono-tech text-xs">
-                  <span className="tabular-nums text-[#b4b4bc]">
+                  <span className="tabular-nums text-[#c4c4cc]">
                     {String(activeIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
                   </span>
                   <button
@@ -585,22 +558,23 @@ export function FieldNotesGrid() {
 
 export default function ExperienceSection() {
   return (
-    <section id="work" className="relative scroll-mt-28 py-16 md:py-24">
+    <section id="work" className="relative scroll-mt-24 py-16 md:py-24">
       <SectionDivider />
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end">
-          <div>
-            <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#94949e]">
-              <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
-              <span>03 · Career Ledger</span>
-            </EyebrowReveal>
-            <h2 className="font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold uppercase leading-[0.96] tracking-[-0.025em] text-[#f2efe9]">
-              <MaskedRevealLine>Experience</MaskedRevealLine>
-            </h2>
-          </div>
-          <SubtitleReveal className="max-w-md text-[15.5px] leading-relaxed text-[#b4b4bc]">
-            Click, tap, or press Enter on any chapter to preview the work behind it.
-          </SubtitleReveal>
+        <div className="mb-10">
+          <EyebrowReveal className="mb-3 inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#a3a3ad]">
+            <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
+            <span>03 · Career Ledger</span>
+          </EyebrowReveal>
+          <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.6rem)] font-semibold uppercase leading-[1.1] tracking-[0.02em] text-[#f2efe9]">
+            <MaskedRevealLine>
+              Experience
+              <span
+                aria-hidden="true"
+                className="ml-2 inline-block h-[0.17em] w-[0.17em] bg-[#ff4d1a] align-baseline"
+              />
+            </MaskedRevealLine>
+          </h2>
         </div>
         <ExperienceList />
       </div>

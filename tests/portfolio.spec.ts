@@ -133,7 +133,7 @@ test.describe('Interactive Dark Portfolio', () => {
     expect(errors).toEqual([]);
   });
 
-  test('renders all 5 live Vercel projects in Field Notes with inspect and launch links', async ({
+  test('renders all 6 live Vercel projects in Field Notes with inspect and launch links', async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -153,6 +153,7 @@ test.describe('Interactive Dark Portfolio', () => {
     const liveUrls = [
       'https://inv-pro-sable.vercel.app/',
       'https://ui-checklist-woad.vercel.app/',
+      'https://nexastore-india.vercel.app/',
       'https://oli-coffee.vercel.app/',
       'https://solara-fields.vercel.app/',
       'https://arbor-mu-six.vercel.app/',
@@ -162,13 +163,10 @@ test.describe('Interactive Dark Portfolio', () => {
       await expect(fieldNotes.locator(`a[href="${url}"]`).first()).toBeVisible();
     }
 
-    // Confirm Arbor CRM leads Selected Work and filter tabs work
+    // Confirm Arbor CRM leads Selected Work, NexaStore India is present, and all 7 cards render cleanly
     await expect(fieldNotes.locator('article h3').first()).toContainText('Arbor CRM');
-
-    await fieldNotes.getByRole('tab', { name: /SaaS & Tools/i }).click();
-    await expect(fieldNotes.locator('article')).toHaveCount(3);
-    await fieldNotes.getByRole('tab', { name: /^All/i }).click();
-    await expect(fieldNotes.locator('article')).toHaveCount(6);
+    await expect(fieldNotes.getByRole('heading', { name: /NexaStore India/i })).toBeVisible();
+    await expect(fieldNotes.locator('article')).toHaveCount(7);
 
     // Select Solara Fields via its Read case study button and verify native Case Study Sheet opens
     await fieldNotes.getByRole('button', { name: /Read case study for Solara Fields/i }).click();
