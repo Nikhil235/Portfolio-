@@ -33,13 +33,15 @@ export default function PhilosophySection() {
         <div className="mt-10 grid grid-cols-1 items-center gap-8 border-t border-white/[0.12] pt-10 lg:grid-cols-12 lg:gap-10">
           <ScrollTextReveal delay={0.05} className="lg:col-span-8">
             <p className="max-w-2xl text-lg leading-[1.72] text-[#f2efe9]">
-              I&apos;m Nikhil Arjun, a frontend and design engineer based in Bangalore. Before building
-              design tokens or writing React components, I spent years drawing portraits in graphite and India
-              ink—training my eye for hierarchy, restraint, and negative space.
+              I&apos;m Nikhil Arjun, a Design Engineer and Front-End Developer based in Mumbai (B.Sc. IT,
+              University of Mumbai — CGPA 8.37). Before building design tokens or shipping React and Next.js
+              interfaces, I spent years drawing portraits in graphite and India ink—training my eye for
+              hierarchy, restraint, and negative space.
             </p>
             <p className="mt-4 max-w-2xl text-base leading-[1.72] text-[#c4c4cc]">
-              Every build on this page was designed and engineered directly by me, from Figma variable graphs to
-              keyboard-accessible production code.
+              Previously a Full Stack &amp; WordPress Developer at DAXY, I now design in Figma and ship
+              responsive, keyboard-accessible interfaces to production—using AI-assisted development for
+              speed while owning design decisions, code review, and testing.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 max-w-2xl">
               <a
@@ -71,7 +73,7 @@ export default function PhilosophySection() {
               </div>
               <div className="mt-2.5 flex items-center justify-between gap-2 font-mono-tech text-xs uppercase tracking-[0.1em] text-[#a3a3ad]">
                 <span>Graphite Study</span>
-                <span>BLR · Studio</span>
+                <span>MUM · Studio</span>
               </div>
             </div>
           </ScrollTextReveal>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="daxyBgGrad" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141418" />
+      <stop offset="100%" stop-color="#101013" />
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="720" fill="url(#daxyBgGrad)" />
+  <rect x="0.5" y="0.5" width="1279" height="719" stroke="rgba(255,255,255,0.08)" />
+
+  <!-- Top Header Strip -->
+  <rect x="0" y="0" width="1280" height="58" fill="#18181d" />
+  <line x1="0" y1="58" x2="1280" y2="58" stroke="rgba(255,255,255,0.09)" />
+  <circle cx="40" cy="29" r="5" fill="#ff4d1a" />
+  <text x="58" y="34" fill="#f2efe9" font-size="14" font-weight="600" letter-spacing="1.4" class="mono">DAXY — THE DIGITAL TAXI PVT LTD.</text>
+  <text x="1236" y="34" text-anchor="end" fill="#ff4d1a" font-size="13" font-weight="600" letter-spacing="1.1" class="mono">APR 2024 — JUL 2024 · MUMBAI</text>
+
+  <!-- Subheader -->
+  <text x="48" y="106" fill="#a3a3ad" font-size="12.5" font-weight="600" letter-spacing="1.6" class="mono">CLIENT PRODUCTION BUILDS &amp; WORDPRESS DELIVERY</text>
+
+  <!-- Three Client Cards -->
+  <!-- Card 1: Shahi Riwayat -->
+  <g transform="translate(48, 134)">
+    <rect x="0" y="0" width="372" height="360" rx="6" fill="#18181e" stroke="#ff4d1a" stroke-width="1.4" />
+    <text x="24" y="38" fill="#ff4d1a" font-size="12.5" font-weight="600" class="mono">01 · CUSTOM WEB BUILD</text>
+    <text x="24" y="84" fill="#f2efe9" font-size="26" font-weight="700" class="sans">Shahi Riwayat</text>
+    <text x="24" y="114" fill="#a3a3ad" font-size="13" class="mono">shahiriwayat.com</text>
+    <line x1="24" y1="140" x2="348" y2="140" stroke="rgba(255,255,255,0.1)" />
+    <text x="24" y="176" fill="#e4e4e7" font-size="15" class="sans">Built responsive marketing site</text>
+    <text x="24" y="202" fill="#e4e4e7" font-size="15" class="sans">with custom GSAP scroll and</text>
+    <text x="24" y="228" fill="#e4e4e7" font-size="15" class="sans">entrance choreography.</text>
+    <rect x="24" y="284" width="324" height="46" rx="4" fill="#121216" stroke="rgba(255,255,255,0.12)" />
+    <text x="40" y="312" fill="#c4c4cc" font-size="12.5" class="mono">HTML5 · CSS3 · JS · GSAP</text>
+  </g>
+
+  <!-- Card 2: Adikara.org -->
+  <g transform="translate(454, 134)">
+    <rect x="0" y="0" width="372" height="360" rx="6" fill="#18181e" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+    <text x="24" y="38" fill="#ff4d1a" font-size="12.5" font-weight="600" class="mono">02 · WOOCOMMERCE STORE</text>
+    <text x="24" y="84" fill="#f2efe9" font-size="26" font-weight="700" class="sans">Adikara.org</text>
+    <text x="24" y="114" fill="#a3a3ad" font-size="13" class="mono">adikara.org</text>
+    <line x1="24" y1="140" x2="348" y2="140" stroke="rgba(255,255,255,0.1)" />
+    <text x="24" y="176" fill="#e4e4e7" font-size="15" class="sans">Implemented WooCommerce store</text>
+    <text x="24" y="202" fill="#e4e4e7" font-size="15" class="sans">and Elementor layouts guided by</text>
+    <text x="24" y="228" fill="#e4e4e7" font-size="15" class="sans">structured project sitemaps.</text>
+    <rect x="24" y="284" width="324" height="46" rx="4" fill="#121216" stroke="rgba(255,255,255,0.12)" />
+    <text x="40" y="312" fill="#c4c4cc" font-size="12.5" class="mono">WORDPRESS · ELEMENTOR · WOO</text>
+  </g>
+
+  <!-- Card 3: vidcare.in -->
+  <g transform="translate(860, 134)">
+    <rect x="0" y="0" width="372" height="360" rx="6" fill="#18181e" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+    <text x="24" y="38" fill="#ff4d1a" font-size="12.5" font-weight="600" class="mono">03 · PRODUCTION QA</text>
+    <text x="24" y="84" fill="#f2efe9" font-size="26" font-weight="700" class="sans">vidcare.in</text>
+    <text x="24" y="114" fill="#a3a3ad" font-size="13" class="mono">vidcare.in</text>
+    <line x1="24" y1="140" x2="348" y2="140" stroke="rgba(255,255,255,0.1)" />
+    <text x="24" y="176" fill="#e4e4e7" font-size="15" class="sans">Executed dev-to-production QA</text>
+    <text x="24" y="202" fill="#e4e4e7" font-size="15" class="sans">testing, bug resolution, and</text>
+    <text x="24" y="228" fill="#e4e4e7" font-size="15" class="sans">cPanel domain + SSL deployment.</text>
+    <rect x="24" y="284" width="324" height="46" rx="4" fill="#121216" stroke="rgba(255,255,255,0.12)" />
+    <text x="40" y="312" fill="#c4c4cc" font-size="12.5" class="mono">QA TESTING · A/B · CPANEL SSL</text>
+  </g>
+
+  <!-- Bottom Workflow Band -->
+  <rect x="48" y="528" width="1184" height="92" rx="6" fill="#16161b" stroke="rgba(255,255,255,0.12)" />
+  <text x="74" y="564" fill="#ff4d1a" font-size="12" font-weight="600" letter-spacing="1.4" class="mono">CORE ENGINEERING RESPONSIBILITIES</text>
+  <text x="74" y="596" fill="#f2efe9" font-size="16" font-weight="500" class="sans">Figma wireframes &amp; brand boards  ·  Cross-functional A/B testing  ·  cPanel domains &amp; SSL certificates</text>
+
+  <!-- Footer Strip -->
+  <line x1="0" y1="652" x2="1280" y2="652" stroke="rgba(255,255,255,0.08)" />
+  <text x="48" y="690" fill="#a3a3ad" font-size="12.5" class="mono">FULL STACK WEB DEVELOPER / WORDPRESS DEVELOPER</text>
+  <text x="1236" y="690" text-anchor="end" fill="#f2efe9" font-size="12.5" font-weight="600" class="mono">FIGMA → PRODUCTION</text>
+</svg>

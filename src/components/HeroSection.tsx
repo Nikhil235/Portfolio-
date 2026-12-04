@@ -36,7 +36,7 @@ export default function HeroSection({
           >
             <div className="mb-6 flex flex-wrap items-center gap-2.5 font-mono-tech text-xs uppercase leading-[1.6] tracking-[0.12em] text-[#c4c4cc]">
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-emerald-400" />
-              <span>Bangalore, India · Open to frontend &amp; design engineering roles</span>
+              <span>Mumbai, India · Open to design engineering &amp; frontend roles</span>
             </div>
 
             <h1 className="font-display max-w-2xl text-[clamp(2.4rem,5vw,4.5rem)] font-semibold uppercase leading-[1.12] tracking-[0.02em] text-[#f2efe9]">
@@ -66,8 +66,8 @@ export default function HeroSection({
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-[1.7] text-[#c4c4cc] md:text-[19px]">
-              I design in Figma and ship the same screens in React—keeping layout, motion, and detail
-              intact across six live web apps built end-to-end.
+              I design in Figma and ship production interfaces in React, Next.js, and TypeScript—across six
+              live web apps and a 7-model algorithmic trading system.
             </p>
 
             {/* Action Cluster */}
@@ -120,18 +120,18 @@ export default function HeroSection({
               </div>
               <div className="px-3 sm:px-5">
                 <div className="font-display text-2xl font-semibold tabular-nums tracking-[0.01em] text-[#f2efe9]">
-                  52
+                  341
                 </div>
                 <div className="mt-1.5 font-mono-tech text-xs uppercase leading-[1.5] tracking-[0.1em] text-[#a3a3ad]">
-                  Typed UI states
+                  Automated tests
                 </div>
               </div>
               <div className="pl-3 sm:pl-5">
                 <div className="font-display text-2xl font-semibold tabular-nums tracking-[0.01em] text-[#f2efe9]">
-                  03
+                  52
                 </div>
                 <div className="mt-1.5 font-mono-tech text-xs uppercase leading-[1.5] tracking-[0.1em] text-[#a3a3ad]">
-                  Three-tier token layers
+                  Typed UI states
                 </div>
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function HeroSection({
                   <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#ff4d1a]" />
                   <span>Featured build</span>
                 </span>
-                <span>NO. 01 · 2025</span>
+                <span>NO. 01 · 2026</span>
               </div>
 
               <div className="aspect-[16/10] w-full overflow-hidden border border-white/15 bg-[#0b0b0c]">

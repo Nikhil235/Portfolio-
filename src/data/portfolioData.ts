@@ -1,5 +1,7 @@
 // Bundled via Vite static imports -> hashed URLs in /assets.
 import tokenArchitectureImg from '../assets/token-architecture-diagram.svg';
+import miniMedallionImg from '../assets/mini-medallion-architecture.svg';
+import daxyOverviewImg from '../assets/daxy-work-overview.svg';
 import xauproImg from '../assets/projects/xaupro-dashboard.jpg';
 import uiChecklistAppImg from '../assets/projects/ui-checklist-app.jpg';
 import nexastoreImg from '../assets/projects/nexastore-india.jpg';
@@ -76,32 +78,37 @@ export interface ToolsLedgerRow {
 export const HERO_DATA = {
   name: 'Nikhil Arjun',
   shortSignature: 'Nikhil',
-  locationTag: 'Bangalore, India',
+  locationTag: 'Mumbai, India',
+  phone: '+91 9653328951',
   socials: {
-    github: 'https://github.com/Nikhil235',
-    linkedin: 'https://linkedin.com',
+    github: 'https://github.com/Nikhil-Arjun',
+    linkedin: 'https://www.linkedin.com/in/nikhil-arjun/',
     instagram: 'https://instagram.com',
     email: 'nikhilarjun.design@gmail.com',
-    resume: `${import.meta.env.BASE_URL}resume.pdf`,
+    resume: `${import.meta.env.BASE_URL}Nikhil_Arjun_Resume.pdf`,
   },
   quantProject: {
     label: 'quantitative trading tools',
-    url: 'https://github.com/Nikhil235?tab=repositories',
+    url: 'https://github.com/Nikhil-Arjun',
   },
 };
 
 export const TOOLS_LEDGER: ToolsLedgerRow[] = [
   {
-    area: 'Design',
-    items: 'Figma, Auto-Layout, Variables, Typography Systems, Editorial Layout, Prototyping',
+    area: 'Front-End',
+    items: 'React.js, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, SCSS, GSAP, Vite',
   },
   {
-    area: 'Frontend',
-    items: 'React 19, TypeScript, Next.js, Tailwind CSS, Framer Motion, WebAudio API',
+    area: 'Design & UI',
+    items: 'Figma, Design Systems, Design Tokens, Wireframing, Prototyping, Responsive Design, Accessibility',
   },
   {
-    area: 'Systems & QA',
-    items: 'Three-Tier Design Tokens, Component Variant Matrices, Storybook, Accessibility, Playwright',
+    area: 'Testing & Workflow',
+    items: 'Git, GitHub, Vercel, Netlify, Playwright, A/B Testing, AI-assisted development (Gemini, ChatGPT, Perplexity)',
+  },
+  {
+    area: 'Backend, Infra & CMS',
+    items: 'Python, Docker, Redis, REST APIs, WordPress, Elementor, WooCommerce, SQL, MySQL, PostgreSQL',
   },
 ];
 
@@ -123,46 +130,47 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: 'exp-01',
     index: '01',
-    role: 'Independent Design Engineer',
-    organization: 'Client & Product Builds',
-    period: '2023 — Present',
-    location: 'Bangalore, India',
+    role: 'Full Stack Web Developer / WordPress Developer',
+    organization: 'DAXY – The Digital Taxi Pvt Ltd.',
+    period: 'Apr 2024 — Jul 2024',
+    location: 'Mumbai, India',
     impact:
-      'Designed and built six live web applications end-to-end across e-commerce, fintech, design QA, hospitality, agrivoltaic modeling, and B2B SaaS.',
+      'Created Figma wireframes and brand boards, built Shahi Riwayat with GSAP animations, implemented WooCommerce on Adikara.org, ran A/B tests, and executed production QA on vidcare.in.',
     description:
-      'Handling information architecture, Figma layout, interaction states, and production React and TypeScript implementation as a single workflow.',
-    stack: ['Figma', 'React 19', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    previewImage: arborCrmImg,
-    liveUrl: '#field-notes',
+      'Shipped client web projects from Figma wireframes and sitemaps through custom HTML/CSS/JavaScript/GSAP builds, WordPress & WooCommerce development, cPanel domain/SSL setup, and end-to-end QA.',
+    stack: ['Figma', 'HTML5 & CSS3', 'JavaScript', 'GSAP', 'WordPress', 'WooCommerce'],
+    previewImage: daxyOverviewImg,
+    liveUrl: 'https://shahiriwayat.com/',
   },
   {
     id: 'exp-02',
     index: '02',
-    role: 'Design Systems & UI Tooling',
-    organization: 'Systems Architecture',
-    period: '2022 — 2023',
-    location: 'Bangalore, India',
+    role: 'B.Sc. in Information Technology',
+    organization: 'University of Mumbai',
+    period: 'CGPA: 8.37',
+    location: 'Mumbai, India',
     impact:
-      'Structured a three-tier token system and shipped the interactive 101-Point UI Checklist web app for structured design reviews.',
+      'Completed Bachelor of Science in Information Technology with an 8.37 CGPA covering Computer Networks, Operating Systems, Algorithms, and Object-Oriented Programming.',
     description:
-      'Mapped primitives, semantic aliases, and component states across Figma Variables and typed React APIs, backed by practical QA tooling.',
-    stack: ['Figma Variables', 'Token Studio', 'React', 'TypeScript', 'Storybook'],
+      'Paired core computer science coursework with hands-on Figma Variables, three-tier design tokens, and accessible React component architecture.',
+    stack: ['Algorithms', 'Operating Systems', 'Computer Networks', 'OOP', 'Design Systems'],
     previewImage: tokenArchitectureImg,
     liveUrl: '#field-notes',
   },
   {
     id: 'exp-03',
     index: '03',
-    role: 'Illustration & Front-End Foundations',
+    role: 'Illustration & Visual Foundations',
     organization: 'Analog Sketchbook to Web',
-    period: `${CAREER_START_YEAR} — 2022`,
-    location: 'Bangalore, India',
+    period: `${CAREER_START_YEAR} — Present`,
+    location: 'Mumbai, India',
     impact:
-      'Practiced ink portraiture, watercolour washes, and head-construction studies while building early editorial web interfaces.',
+      'Practiced ink portraiture, watercolour washes, and head-construction studies while building editorial web interfaces.',
     description:
       'Training the eye on paper first shaped how I judge hierarchy, line weight, negative space, and visual contrast on screen.',
-    stack: ['India Ink', 'Watercolour', 'Graphite', 'HTML & CSS', 'JavaScript'],
+    stack: ['India Ink', 'Watercolour', 'Graphite', 'Editorial Layout', 'Typography'],
     previewImage: watercolourSplashImg,
+    liveUrl: '#gallery',
   },
 ];
 
@@ -171,7 +179,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     id: 'arbor-crm',
     tag: 'B2B SaaS',
     projectType: 'Self-initiated',
-    date: '2025',
+    date: '2026',
     title: 'Arbor CRM: Calm Sales & Pipeline Platform',
     role: 'Design & React build',
     outcome: 'Interactive 5-view workspace · zero-signup live preview',
@@ -195,7 +203,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     id: 'solara-fields',
     tag: 'Climate Tech',
     projectType: 'Self-initiated',
-    date: '2025',
+    date: '2026',
     title: 'Solara Fields: Agrivoltaic Scenario Modeler',
     role: 'Design & React build',
     outcome: 'Real-time dual-yield & MWh recalculation for live pitches',
@@ -219,7 +227,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     id: 'oli-coffee',
     tag: 'Hospitality',
     projectType: 'Self-initiated',
-    date: '2025',
+    date: '2026',
     title: 'Oli Coffee: Konkan Roastery & Cafe',
     role: 'Design & React build',
     outcome: 'Bilingual EN/MR entry with instant skip + estate provenance menu',
@@ -264,10 +272,35 @@ export const FEATURED_BLOGS: BlogPost[] = [
     ],
   },
   {
+    id: 'mini-medallion',
+    tag: 'Quant & AI Systems',
+    projectType: 'Self-initiated',
+    date: '2026',
+    title: 'Mini-Medallion: Algorithmic Gold Trading System',
+    role: 'Solo architecture & React dashboard',
+    outcome: '7-model XAU/USD ensemble · Docker telemetry stack · 341 passing tests',
+    excerpt:
+      'Solo-built XAU/USD trading system using a 7-model ensemble on 1-minute data, Docker telemetry stack, and a React monitoring dashboard.',
+    image: miniMedallionImg,
+    accentColor: '#d9a441',
+    darkSurface: true,
+    liveUrl: 'https://github.com/Nikhil-Arjun',
+    problem:
+      'Multi-model time-series trading pipelines quickly become opaque and memory-heavy without unified experiment tracking, fast tick storage, and operational observability.',
+    designDecision:
+      'Containerized QuestDB, Redis, MLflow, Prometheus, and Grafana behind a React monitoring dashboard, backed by 341 automated tests and prediction-log diagnostics.',
+    stack: ['Python', 'React', 'Docker', 'QuestDB', 'Redis', 'MLflow', 'Prometheus', 'Grafana'],
+    content: [
+      'Solo-built an XAU/USD trading system using a 7-model ensemble (Wavelet, HMM, LSTM, TFT, Genetic Algorithm, XGBoost, stacking) trained on 1-minute historical data, with a React dashboard to monitor it.',
+      'Containerized the stack with Docker (QuestDB, Redis, MLflow, Prometheus, Grafana) for data storage, caching, experiment tracking, and monitoring.',
+      'Maintained 341 passing automated tests, fixed bugs through prediction-log analysis, and optimized RAM usage for large-scale model training.',
+    ],
+  },
+  {
     id: 'ui-checklist',
     tag: 'Design Tool',
     projectType: 'Self-initiated',
-    date: '2025',
+    date: '2026',
     title: 'The 101-Point UI Checklist',
     role: 'Design & React build',
     outcome: '101 tri-state audit checks · client-side save & report export',
@@ -291,7 +324,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     id: 'xaupro-terminal',
     tag: 'Fintech',
     projectType: 'Self-initiated',
-    date: '2025',
+    date: '2026',
     title: 'XAUPro: Gold Trading & Signal Workspace',
     role: 'Design & React build',
     outcome: '1M–4H candlestick terminal + simulated paper risk ledger',
@@ -316,7 +349,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     id: 'my-design-system',
     tag: 'Design Systems',
     projectType: 'Self-initiated',
-    date: '2024',
+    date: '2026',
     title: 'Three-Tier Token Architecture & Variant Matrix',
     role: 'Systems architecture',
     outcome: '16 SearchBar + 36 Danger Button states · zero hardcoded hex',
@@ -325,7 +358,7 @@ export const FEATURED_BLOGS: BlogPost[] = [
     image: tokenArchitectureImg,
     accentColor: '#d9a441',
     darkSurface: true,
-    liveUrl: 'https://github.com/Nikhil235',
+    liveUrl: 'https://github.com/Nikhil-Arjun',
     problem:
       'Hardcoded hex values and ad-hoc component states cause quiet visual drift between design files and shipped React builds.',
     designDecision:

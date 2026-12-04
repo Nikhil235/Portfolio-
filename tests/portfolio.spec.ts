@@ -16,10 +16,11 @@ test.describe('Interactive Dark Portfolio', () => {
     for (const label of ['Work', 'About', 'Experience', 'Sketchbook', 'Contact']) {
       await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
     }
-    await expect(page.locator('header a[href="/resume.pdf"]')).toBeVisible();
-    await expect(page.locator('section#home a[href="/resume.pdf"]')).toBeVisible();
+    await expect(page.locator('header a[href="/Nikhil_Arjun_Resume.pdf"]')).toBeVisible();
+    await expect(page.locator('section#home a[href="/Nikhil_Arjun_Resume.pdf"]')).toBeVisible();
+    await expect(page.locator('section#home')).toContainText('Mumbai, India');
 
-    const resumeRes = await page.request.get('/resume.pdf');
+    const resumeRes = await page.request.get('/Nikhil_Arjun_Resume.pdf');
     expect(resumeRes.status()).toBe(200);
     expect(resumeRes.headers()['content-type']).toContain('application/pdf');
     const resumeBytes = await resumeRes.body();
@@ -45,6 +46,8 @@ test.describe('Interactive Dark Portfolio', () => {
     const expBtn = page.getByRole('button', { name: 'Experience', exact: true });
     await expect(expBtn).toBeVisible();
     await expBtn.click();
+    await expect(page.locator('section#work')).toContainText('DAXY');
+    await expect(page.locator('section#work')).toContainText('University of Mumbai');
 
     const aboutBtn = page.getByRole('button', { name: 'About', exact: true });
     await expect(aboutBtn).toBeVisible();
@@ -170,10 +173,11 @@ test.describe('Interactive Dark Portfolio', () => {
       await expect(fieldNotes.locator(`a[href="${url}"]`).first()).toBeVisible();
     }
 
-    // Confirm Arbor CRM leads Selected Work, NexaStore India is present, and all 7 cards render cleanly
+    // Confirm Arbor CRM leads Selected Work, NexaStore India & Mini-Medallion are present, and all 8 cards render cleanly
     await expect(fieldNotes.locator('article h3').first()).toContainText('Arbor CRM');
     await expect(fieldNotes.getByRole('heading', { name: /NexaStore India/i })).toBeVisible();
-    await expect(fieldNotes.locator('article')).toHaveCount(7);
+    await expect(fieldNotes.getByRole('heading', { name: /Mini-Medallion/i })).toBeVisible();
+    await expect(fieldNotes.locator('article')).toHaveCount(8);
 
     // Select Solara Fields via its Read case study button and verify native Case Study Sheet opens
     await fieldNotes.getByRole('button', { name: /Read case study for Solara Fields/i }).click();

@@ -95,12 +95,18 @@ function ExperienceList() {
                     {e.liveUrl && (
                       <a
                         href={e.liveUrl}
+                        target={e.liveUrl.startsWith('http') ? '_blank' : undefined}
+                        rel={e.liveUrl.startsWith('http') ? 'noreferrer' : undefined}
                         onClick={(ev) => {
                           ev.stopPropagation();
                           playTactileClick('thock');
                         }}
-                        aria-label={`View Selected Work from ${e.role}`}
-                        title="Jump to Selected Work"
+                        aria-label={
+                          e.liveUrl.startsWith('http')
+                            ? `Visit ${e.organization} live project`
+                            : `Jump to section for ${e.role}`
+                        }
+                        title={e.liveUrl.startsWith('http') ? 'Open live client project' : 'Jump to section'}
                         className="grid h-11 w-11 shrink-0 place-items-center border border-white/20 text-[#c4c4cc] transition-colors hover:border-[#ff4d1a] hover:text-[#ff4d1a]"
                       >
                         <ArrowUpRight className="h-4 w-4" />
@@ -133,7 +139,9 @@ function ExperienceList() {
               alt={`${activeItem.role} preview`}
               loading="lazy"
               className={`h-full w-full ${
-                activeItem.id === 'exp-02' ? 'object-contain bg-[#101013] p-2' : 'object-cover object-top'
+                activeItem.id === 'exp-01' || activeItem.id === 'exp-02'
+                  ? 'object-contain bg-[#101013] p-2'
+                  : 'object-cover object-top'
               }`}
             />
           </div>

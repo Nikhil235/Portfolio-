@@ -497,7 +497,7 @@ export function Footer() {
               <span>{HERO_DATA.name}</span>
             </div>
             <p className="mt-3 max-w-xs text-base leading-[1.7] text-[#c4c4cc]">
-              Design engineer bridging Figma token systems and production React interfaces from Bangalore, India.
+              Design engineer bridging Figma systems and production React, Next.js &amp; TypeScript interfaces from Mumbai, India.
             </p>
             <div className="mt-5 flex items-center gap-2">
               {[
@@ -566,6 +566,14 @@ export function Footer() {
                   className="inline-flex min-h-[44px] items-center text-[#c4c4cc] transition-colors hover:text-[#f2efe9]"
                 >
                   {email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${HERO_DATA.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex min-h-[44px] items-center font-mono-tech text-xs text-[#c4c4cc] transition-colors hover:text-[#f2efe9]"
+                >
+                  {HERO_DATA.phone}
                 </a>
               </li>
               <li className="font-mono-tech pt-2 text-xs text-[#a3a3ad]">{HERO_DATA.locationTag}</li>
